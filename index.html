@@ -2,166 +2,257 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>แผนที่ อปท. นครราชสีมา — นักวิชาการศึกษา</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>แผนที่ อปท. นครราชสีมา</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-:root {
-  --bg:#0a0e1a; --surface:#111827; --surface2:#1a2235; --border:#1e3050;
-  --accent:#3b82f6; --accent2:#06b6d4; --green:#10b981; --red:#ef4444;
-  --orange:#f97316; --yellow:#eab308; --text:#e2e8f0; --muted:#64748b; --dim:#94a3b8;
+:root{
+  --bg:#0a0e1a;--surface:#111827;--s2:#1a2235;--border:#1e3050;
+  --accent:#3b82f6;--a2:#06b6d4;--green:#10b981;--red:#ef4444;
+  --orange:#f97316;--yellow:#eab308;--text:#e2e8f0;--muted:#64748b;--dim:#94a3b8;
+  --hh:52px; /* header height */
+  --bh:40px; /* bottom nav height mobile */
 }
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Sarabun',sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{background:linear-gradient(90deg,#0a0e1a,#0f172a,#0a0e1a);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;position:relative}
-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
-.hicon{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(59,130,246,0.3);flex-shrink:0}
-.htitle h1{font-size:14px;font-weight:700} .htitle p{font-size:11px;color:var(--muted)}
-.hstats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.spill{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;display:flex;align-items:center;gap:5px}
-.spill .d{width:7px;height:7px;border-radius:50%}
-.legbar{background:var(--surface);border-bottom:1px solid var(--border);padding:5px 16px;display:flex;gap:12px;align-items:center;flex-shrink:0;flex-wrap:wrap}
-.legbar > span{font-size:11px;color:var(--muted)}
-.li{display:flex;align-items:center;gap:5px;font-size:11px;cursor:pointer;padding:2px 8px;border-radius:4px;border:1px solid transparent;transition:.2s}
-.li:hover{border-color:var(--border);background:var(--surface2)} .li.active{border-color:var(--accent);background:rgba(59,130,246,.1)}
-.ld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-.main{display:flex;flex:1;overflow:hidden}
-.sidebar{width:320px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-.sbh{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center}
-.sbox{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:'Sarabun',sans-serif;font-size:12px;outline:none;transition:.2s}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Sarabun',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+/* ═══ HEADER ═══ */
+header{background:linear-gradient(90deg,#0a0e1a,#0f172a,#0a0e1a);border-bottom:1px solid var(--border);padding:0 14px;height:var(--hh);display:flex;align-items:center;gap:10px;flex-shrink:0;position:relative;z-index:100}
+header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--a2),transparent)}
+.hico{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--a2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 0 14px rgba(59,130,246,.3)}
+.htitle h1{font-size:13px;font-weight:700;line-height:1.2}
+.htitle p{font-size:10px;color:var(--muted)}
+.hstats{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.spill{background:var(--s2);border:1px solid var(--border);border-radius:16px;padding:3px 8px;font-size:10px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.spill .d{width:6px;height:6px;border-radius:50%}
+/* ═══ LEGEND BAR ═══ */
+.legbar{background:var(--surface);border-bottom:1px solid var(--border);padding:4px 12px;display:flex;gap:8px;align-items:center;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.legbar::-webkit-scrollbar{display:none}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;cursor:pointer;padding:2px 7px;border-radius:4px;border:1px solid transparent;transition:.2s;white-space:nowrap;flex-shrink:0}
+.li:hover,.li:active{border-color:var(--border);background:var(--s2)} .li.active{border-color:var(--accent);background:rgba(59,130,246,.12)}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* ═══ MAIN LAYOUT ═══ */
+.app{display:flex;flex:1;overflow:hidden;position:relative}
+/* MAP always fills */
+#map{position:absolute;inset:0;z-index:1}
+/* ═══ SIDEBAR (desktop left panel) ═══ */
+.sidebar{position:absolute;left:0;top:0;bottom:0;width:300px;z-index:10;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sbh{padding:9px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center;flex-shrink:0}
+.sbox{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:7px 10px;color:var(--text);font-family:'Sarabun',sans-serif;font-size:13px;outline:none;transition:.2s}
 .sbox:focus{border-color:var(--accent)} .sbox::placeholder{color:var(--muted)}
-.sbtn{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:6px 8px;color:var(--dim);cursor:pointer;font-size:11px;white-space:nowrap;transition:.2s}
-.sbtn:hover{border-color:var(--accent);color:var(--accent)}
+.sbtn{background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--dim);cursor:pointer;font-size:11px;white-space:nowrap;transition:.2s;flex-shrink:0}
+.sbtn:hover,.sbtn:active{border-color:var(--accent);color:var(--accent)}
 .olist{flex:1;overflow-y:auto;padding:6px}
 .olist::-webkit-scrollbar{width:3px} .olist::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-.ocard{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;margin-bottom:5px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+/* cards */
+.ocard{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;user-select:none}
 .ocard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
 .ocard.green::before{background:var(--green)} .ocard.yellow::before{background:var(--yellow)}
 .ocard.orange::before{background:var(--orange)} .ocard.red::before{background:var(--red)}
-.ocard:hover{border-color:var(--accent);transform:translateX(2px)} .ocard.sel{border-color:var(--accent);background:rgba(59,130,246,.07)}
+.ocard:active{transform:scale(.98);opacity:.85} .ocard.sel{border-color:var(--accent);background:rgba(59,130,246,.07)}
 .ocard.banned{opacity:.5}
 .oct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
-.oname{font-size:12px;font-weight:600} .odist{font-size:10px;color:var(--muted)}
-.sbadge{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;padding:2px 7px;border-radius:5px;flex-shrink:0}
-.ometa{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
-.mtag{font-size:9px;padding:1px 6px;border-radius:3px;border:1px solid}
-.odm{font-size:10px;color:var(--dim);display:flex;gap:7px;margin-top:3px}
-#map{flex:1;background:#0d1526}
-.dpanel{width:360px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:width .3s}
-.dpanel.hidden{width:0;overflow:hidden}
-.dph{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.dph h3{font-size:13px;font-weight:700}
-.cbtn{background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--dim);cursor:pointer;font-size:14px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;transition:.2s}
-.cbtn:hover{border-color:var(--red);color:var(--red)}
-.dbody{flex:1;overflow-y:auto;padding:14px}
+.oname{font-size:13px;font-weight:600} .odist{font-size:11px;color:var(--muted)}
+.sbadge{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;flex-shrink:0}
+.ometa{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.mtag{font-size:10px;padding:2px 7px;border-radius:3px;border:1px solid}
+.odm{font-size:11px;color:var(--dim);display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+/* ═══ DETAIL PANEL ═══ */
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:340px;z-index:10;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.dpanel.hidden{transform:translateX(100%)}
+.dph{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.dph h3{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.cbtn{background:var(--s2);border:1px solid var(--border);border-radius:5px;color:var(--dim);cursor:pointer;font-size:14px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;margin-left:8px}
+.cbtn:hover,.cbtn:active{border-color:var(--red);color:var(--red)}
+.dbody{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
 .dbody::-webkit-scrollbar{width:3px} .dbody::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-.sring{display:flex;align-items:center;gap:13px;margin-bottom:13px;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:12px}
-.ring{width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700}
+/* ═══ TOGGLE BUTTONS (floating) ═══ */
+.fab{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:12px;color:var(--text);display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:.2s;user-select:none;font-family:'Sarabun',sans-serif}
+.fab:active{transform:scale(.95)}
+.fab-list{top:10px;left:10px}
+.fab-list.open{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ═══ MOBILE BOTTOM SHEET ═══ */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-overlay.show{opacity:1;pointer-events:all}
+.bottom-sheet{position:fixed;left:0;right:0;bottom:0;z-index:201;background:var(--surface);border-radius:18px 18px 0 0;border-top:1px solid var(--border);max-height:85dvh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.bottom-sheet.show{transform:translateY(0)}
+.sheet-handle{display:flex;justify-content:center;padding:10px;flex-shrink:0;cursor:grab}
+.sheet-handle::before{content:'';width:36px;height:4px;background:var(--border);border-radius:2px}
+.sheet-title{padding:0 16px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-shrink:0}
+.sheet-title h3{font-size:15px;font-weight:700}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* ═══ BOTTOM NAV (mobile tabs) ═══ */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:150;background:var(--surface);border-top:1px solid var(--border);display:none;height:var(--bh)}
+.bnav-inner{display:flex;height:100%}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px;color:var(--muted);cursor:pointer;transition:.2s;border:none;background:transparent;font-family:'Sarabun',sans-serif;padding:0}
+.bnav-btn .icon{font-size:18px;line-height:1}
+.bnav-btn.active{color:var(--accent)}
+/* ═══ DETAIL COMPONENTS ═══ */
+.sring{display:flex;align-items:center;gap:12px;margin-bottom:12px;background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:12px}
+.ring{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700}
 .rti .rname{font-size:14px;font-weight:700;margin-bottom:1px} .rti .rdist{font-size:11px;color:var(--muted);margin-bottom:5px}
 .rti .rtag{font-size:10px;padding:2px 7px;border-radius:4px;display:inline-block}
 .stitle{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 7px;padding-bottom:3px;border-bottom:1px solid var(--border)}
-.sbox2{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:9px}
-.sstatus{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:12px;font-weight:600}
-.slabel{font-size:10px;color:var(--muted);margin-bottom:2px} .sval{font-size:12px;line-height:1.5}
-.irow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(30,48,80,.4);font-size:12px}
+.sbox2{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:9px}
+.sstatus{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:13px;font-weight:600}
+.slabel{font-size:10px;color:var(--muted);margin-bottom:2px} .sval{font-size:12px;line-height:1.6}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(30,48,80,.4);font-size:12px}
 .irow:last-child{border-bottom:none} .irow .lbl{color:var(--dim)} .irow .val{font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:11px}
-.pbox{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:11px;font-size:12px;line-height:1.7;margin-bottom:9px}
-.lbtn{display:block;width:100%;padding:8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:7px;color:var(--accent);text-decoration:none;text-align:center;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;transition:.2s;margin-top:8px}
-.lbtn:hover{background:rgba(59,130,246,.2)} .lbtn.nav{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:var(--green);margin-top:5px}
-.lbtn.nav:hover{background:rgba(16,185,129,.2)}
-.nbox{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:7px;padding:9px 11px;font-size:11px;color:#fca5a5;margin-top:8px}
+.pbox{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:11px;font-size:12px;line-height:1.8;margin-bottom:9px}
+.lbtn{display:block;width:100%;padding:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;color:var(--accent);text-decoration:none;text-align:center;font-size:13px;font-family:'Sarabun',sans-serif;cursor:pointer;transition:.2s;margin-top:8px}
+.lbtn:active{background:rgba(59,130,246,.25)} .lbtn.nav{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:var(--green);margin-top:6px}
+.lbtn.nav:active{background:rgba(16,185,129,.25)}
+.nbox{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:7px;padding:9px 11px;font-size:12px;color:#fca5a5;margin-top:8px}
 .nbox.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#fcd34d}
-/* balance bars */
-.bbar-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:9px}
+.bbar-wrap{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:9px}
 .bbar-row{margin-bottom:8px} .bbar-label{font-size:11px;color:var(--dim);margin-bottom:3px;display:flex;justify-content:space-between}
 .bbar-track{height:8px;background:#1e3050;border-radius:4px;overflow:hidden}
-.bbar-fill{height:100%;border-radius:4px;transition:width .6s}
-/* score meter */
-.smeter{display:flex;gap:3px;margin-top:5px}
-.smeter-seg{flex:1;height:5px;border-radius:2px;background:#1e3050}
+.bbar-fill{height:100%;border-radius:4px;transition:width .5s}
+.overall-card{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:8px}
+.oc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.oc-score{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;min-width:40px}
+.oc-bar{flex:1;height:10px;background:#1e3050;border-radius:5px;overflow:hidden}
+.oc-fill{height:100%;border-radius:5px}
+.oc-label{font-size:10px;color:var(--muted);min-width:72px;text-align:right}
+.verdict-box{border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.6;margin-bottom:8px;border:1px solid}
+.navtab{display:flex;background:var(--s2);border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:9px}
+.navtab button{flex:1;padding:8px 4px;background:transparent;border:none;color:var(--dim);cursor:pointer;font-size:12px;font-family:'Sarabun',sans-serif;transition:.2s}
+.navtab button.active{background:var(--accent);color:#fff}
+.analysis-section{display:none} .analysis-section.show{display:block}
 /* leaflet */
 .leaflet-container{background:#0d1526!important}
 .cmarker{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;border:2px solid;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .hmkr{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid white;box-shadow:0 2px 12px rgba(0,0,0,.6)}
 .leaflet-popup-content-wrapper{background:#1a2235;border:1px solid #1e3050;border-radius:9px;color:#e2e8f0;box-shadow:0 8px 32px rgba(0,0,0,.5)}
 .leaflet-popup-tip{background:#1a2235}
-.pcontent{font-family:'Sarabun',sans-serif;min-width:210px}
+.pcontent{font-family:'Sarabun',sans-serif;min-width:200px}
 .pname{font-size:13px;font-weight:700;margin-bottom:1px} .psub{font-size:11px;color:#64748b;margin-bottom:7px}
 .pscore{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700}
 .pstruct{font-size:11px;margin-top:5px;color:#94a3b8;line-height:1.5}
 .nores{text-align:center;color:var(--muted);padding:30px 16px;font-size:13px}
-/* nav tab */
-.navtab{display:flex;gap:0;background:var(--surface2);border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:9px}
-.navtab button{flex:1;padding:6px 4px;background:transparent;border:none;color:var(--dim);cursor:pointer;font-size:11px;font-family:'Sarabun',sans-serif;transition:.2s}
-.navtab button.active{background:var(--accent);color:#fff}
-.analysis-section{display:none} .analysis-section.show{display:block}
-/* overall score */
-.overall-card{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:8px}
-.oc-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.oc-score{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700;min-width:44px}
-.oc-bar{flex:1;height:10px;background:#1e3050;border-radius:5px;overflow:hidden}
-.oc-fill{height:100%;border-radius:5px}
-.oc-label{font-size:10px;color:var(--muted);min-width:70px;text-align:right}
-.verdict-box{border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.6;margin-bottom:8px;border:1px solid}
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  :root{--hh:46px}
+  .hstats{display:none}
+  .htitle p{display:none}
+  .legbar{padding:4px 8px;gap:6px}
+  .sidebar{display:none!important} /* use bottom sheet on mobile */
+  .dpanel{display:none!important}  /* use bottom sheet on mobile */
+  .bottom-nav{display:flex}
+  .app{padding-bottom:var(--bh)}
+}
+@media(min-width:769px) and (max-width:1100px){
+  /* Tablet: sidebar left only, detail as overlay sheet */
+  .sidebar{width:260px}
+  .dpanel{width:300px}
+  .hstats .spill:nth-child(n+3){display:none}
+}
+@media(min-width:1101px){
+  /* Desktop: both panels */
+  .fab-list{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="hicon">🗺️</div>
+  <div class="hico">🗺️</div>
   <div class="htitle">
-    <h1>แผนที่ อปท. นครราชสีมา — ตำแหน่งนักวิชาการศึกษาปฏิบัติการ</h1>
-    <p>วิเคราะห์โครงสร้างกองการศึกษา • ระยะทาง • คะแนนประเมิน • นำทาง Google Maps</p>
+    <h1>อปท. นครราชสีมา — นักวิชาการศึกษา</h1>
+    <p>โครงสร้างกองการศึกษา • ระยะทาง • คะแนน • นำทาง</p>
   </div>
   <div class="hstats">
-    <div class="spill"><div class="d" style="background:var(--green)"></div><span id="cg">0</span> ผอ.กองจริง</div>
-    <div class="spill"><div class="d" style="background:var(--yellow)"></div><span id="cy">0</span> รักษาการ(ศึกษา)</div>
-    <div class="spill"><div class="d" style="background:var(--orange)"></div><span id="co">0</span> รักษาการ(ต่างสาย)</div>
-    <div class="spill"><div class="d" style="background:var(--red)"></div><span id="cr">0</span> ไม่มี/ไม่เปิดเผย</div>
+    <div class="spill"><div class="d" style="background:var(--green)"></div><span id="cg">0</span> ผอ.จริง</div>
+    <div class="spill"><div class="d" style="background:var(--yellow)"></div><span id="cy">0</span> รษก.ศึกษา</div>
+    <div class="spill"><div class="d" style="background:var(--orange)"></div><span id="co">0</span> รษก.ต่างสาย</div>
+    <div class="spill"><div class="d" style="background:var(--red)"></div><span id="cr">0</span> ไม่มี</div>
   </div>
 </header>
-<div class="legbar">
-  <span>กรอง:</span>
-  <div class="li active" onclick="setFilter('all',this)"><div class="ld" style="background:#64748b"></div>ทั้งหมด (<span id="ca">0</span>)</div>
-  <div class="li" onclick="setFilter('green',this)"><div class="ld" style="background:var(--green)"></div>✅ ผอ.กองจริง</div>
-  <div class="li" onclick="setFilter('yellow',this)"><div class="ld" style="background:var(--yellow)"></div>🟡 รักษาการ(ศึกษา)</div>
-  <div class="li" onclick="setFilter('orange',this)"><div class="ld" style="background:var(--orange)"></div>🟠 รักษาการ(ต่างสาย)</div>
+<div class="legbar" id="legbar">
+  <span style="font-size:10px;color:var(--muted);flex-shrink:0">กรอง:</span>
+  <div class="li active" onclick="setFilter('all',this)"><div class="ld" style="background:#64748b"></div>ทั้งหมด(<span id="ca">0</span>)</div>
+  <div class="li" onclick="setFilter('green',this)"><div class="ld" style="background:var(--green)"></div>✅ ผอ.จริง</div>
+  <div class="li" onclick="setFilter('yellow',this)"><div class="ld" style="background:var(--yellow)"></div>🟡 รษก.ศึกษา</div>
+  <div class="li" onclick="setFilter('orange',this)"><div class="ld" style="background:var(--orange)"></div>🟠 รษก.ต่างสาย</div>
   <div class="li" onclick="setFilter('red',this)"><div class="ld" style="background:var(--red)"></div>🔴 ไม่มี/ว่าง</div>
-  <div style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)">
-    <div style="width:9px;height:9px;background:#3b82f6;border-radius:50%"></div>บ้านคุณ
-    <div style="width:9px;height:9px;background:#f59e0b;border-radius:50%"></div>บ้านภรรยา
+  <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);flex-shrink:0">
+    <div style="width:8px;height:8px;background:#3b82f6;border-radius:50%"></div>บ้านคุณ
+    <div style="width:8px;height:8px;background:#f59e0b;border-radius:50%"></div>บ้านภรรยา
   </div>
 </div>
-<div class="main">
-  <div class="sidebar">
+
+<div class="app">
+  <div id="map"></div>
+  <!-- Desktop sidebar -->
+  <div class="sidebar" id="sidebar">
     <div class="sbh">
-      <input class="sbox" type="text" id="si" placeholder="🔍 ค้นหา อปท. หรืออำเภอ..." oninput="buildCards()">
+      <input class="sbox" type="text" id="si" placeholder="🔍 ค้นหา อปท. หรืออำเภอ..." oninput="buildCards('olist')">
       <button class="sbtn" onclick="cycleSort()">⇅ <span id="sl">คะแนน↓</span></button>
     </div>
     <div class="olist" id="olist"></div>
   </div>
-  <div id="map"></div>
+  <!-- Desktop detail -->
   <div class="dpanel hidden" id="dp">
     <div class="dph"><h3 id="dpTitle">รายละเอียด</h3><button class="cbtn" onclick="closeDetail()">✕</button></div>
     <div class="dbody" id="db"></div>
   </div>
+  <!-- FAB toggle sidebar (tablet) -->
+  <button class="fab fab-list" id="fabList" onclick="toggleSidebar()">☰ รายการ</button>
 </div>
+
+<!-- Mobile bottom nav -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="bn0" onclick="mobileTab(0)"><span class="icon">🗺️</span>แผนที่</button>
+  <button class="bnav-btn" id="bn1" onclick="mobileTab(1)"><span class="icon">📋</span>รายการ</button>
+  <button class="bnav-btn" id="bn2" onclick="mobileTab(2)" id="bn2">📊 วิเคราะห์</button>
+</div>
+
+<!-- Sheet overlay -->
+<div class="sheet-overlay" id="overlay" onclick="closeSheet()"></div>
+
+<!-- Bottom Sheet: List -->
+<div class="bottom-sheet" id="sheetList">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">
+    <div style="display:flex;gap:8px;align-items:center;flex:1">
+      <input class="sbox" style="flex:1" type="text" id="si2" placeholder="🔍 ค้นหา..." oninput="buildCards('olist2')">
+      <button class="sbtn" onclick="cycleSort()" style="flex-shrink:0">⇅<span id="sl2">คะแนน↓</span></button>
+    </div>
+    <button class="cbtn" onclick="closeSheet()" style="margin-left:8px">✕</button>
+  </div>
+  <div class="sheet-body"><div class="olist" id="olist2" style="padding:8px"></div></div>
+</div>
+
+<!-- Bottom Sheet: Detail -->
+<div class="bottom-sheet" id="sheetDetail">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">
+    <h3 id="sheetTitle">รายละเอียด</h3>
+    <button class="cbtn" onclick="closeSheet()">✕</button>
+  </div>
+  <div class="sheet-body"><div style="padding:14px" id="sheetBody"></div></div>
+</div>
+
 <script>
 const HOME={lat:16.258031,lng:102.357911};
 const WIFE={lat:15.449681,lng:103.718211};
-const CM={green:{bg:'#10b981',br:'#059669',tx:'#fff',lb:'มี ผอ.กองการศึกษา'},yellow:{bg:'#eab308',br:'#ca8a04',tx:'#000',lb:'รักษาการ(สายการศึกษา)'},orange:{bg:'#f97316',br:'#ea580c',tx:'#fff',lb:'รักษาการ(ต่างสาย)'},red:{bg:'#ef4444',br:'#dc2626',tx:'#fff',lb:'ไม่มี/ไม่เปิดเผย'}};
+const CM={
+  green:{bg:'#10b981',br:'#059669',tx:'#fff',lb:'มี ผอ.กองการศึกษา'},
+  yellow:{bg:'#eab308',br:'#ca8a04',tx:'#000',lb:'รักษาการ(สายการศึกษา)'},
+  orange:{bg:'#f97316',br:'#ea580c',tx:'#fff',lb:'รักษาการ(ต่างสาย)'},
+  red:{bg:'#ef4444',br:'#dc2626',tx:'#fff',lb:'ไม่มี/ไม่เปิดเผย'}
+};
 
 const orgs=[
- {id:1, district:'เมืองนครราชสีมา',name:'ทน.นครราชสีมา',lat:14.9737,lng:102.0857,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',personnel:'โครงสร้างแยกตามสายงานได้ชัด',schools:'–',schoolCount:0,score:90,distHome:190,distWife:228,note:'',link:'https://www.koratcity.go.th/internal-depart/edu',color:'orange'},
- {id:3, district:'สีคิ้ว',name:'ทต.หนองน้ำใส',lat:14.9324,lng:101.5159,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ผช.จพง.ธุรการ 1 ผดด.3 จ้างทั่วไป ผดด.2 คนงาน 2',schools:'ศพด. 1 แห่ง',schoolCount:1,score:89,distHome:206,distWife:300,note:'',link:'https://www.nongnamsaicity.go.th/edu.php',color:'orange'},
- {id:4, district:'ครบุรี',name:'ทต.แซะ',lat:14.5239,lng:102.2481,struct:'ไม่เปิดเผย ประจำอำเภอ',personnel:'–',schools:'–',schoolCount:0,score:0,distHome:251,distWife:239,note:'ไม่เปิดเผยข้อมูล',link:'',color:'red'},
- {id:5, district:'ขามสะแกแสง',name:'ทต.หนองหัวฟาน',lat:15.4183,lng:102.2299,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) จพง.ธุรการ 1(ว่าง) ผช.นวช.ศก. 1 คนงาน 1 ศพด 4 รร. 18',schools:'รร.เทศบาล 1 + ศพด. 1',schoolCount:2,score:85,distHome:121,distWife:197,note:'',link:'https://nonghuafancity.go.th',color:'orange'},
- {id:6, district:'หนองบุญมาก',name:'ทต.แหลมทอง',lat:14.7585,lng:102.3148,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 4 ผดด.4 ผช.จพง.1 นักจัดการทั่วไป 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:87,distHome:229,distWife:225,note:'',link:'https://www.laemthongcity.go.th/officer4.php',color:'orange'},
- {id:7, district:'ห้วยแถลง',name:'อบต.ทับสวาย',lat:15.0102,lng:102.6304,struct:'เจ้าพนักงานธุรการ รักษาราชการแทน ผอ.กอง',personnel:'ผอ.1 จพง.ธุรการ 1 ผช.นวช.กศ 1 ครู 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:93,distHome:190,distWife:173,note:'ติดบุรีรัมย์',link:'https://www.tapsawai.go.th/personnel?dpm=7',color:'orange'},
- {id:8, district:'จักราช',name:'อบต.หนองพลวง',lat:15.0835,lng:102.3937,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 6(ว่าง 2) ผดด.3 ผช.นวช.กศ 1 จพง.การเงิน 1(ว่าง)',schools:'ศพด. 1 แห่ง',schoolCount:1,score:90,distHome:181,distWife:206,note:'',link:'https://www.nongphluang.go.th/341/division/get/912',color:'orange'},
- {id:9, district:'จักราช',name:'อบต.จักราช',lat:15.0428,lng:102.4128,struct:'ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 2 จพง.ธุรการ 1(ว่าง) ผช.จพง.1 คนงาน 2',schools:'ศพด. 1 แห่ง',schoolCount:1,score:95,distHome:186,distWife:204,note:'',link:'https://chakkarat.go.th/public/person/data/chart/structure_id/23/menu/1186',color:'green'},
+ {id:1,district:'เมืองนครราชสีมา',name:'ทน.นครราชสีมา',lat:14.9737,lng:102.0857,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',personnel:'โครงสร้างแยกตามสายงานได้ชัด',schools:'–',schoolCount:0,score:90,distHome:190,distWife:228,note:'',link:'https://www.koratcity.go.th/internal-depart/edu',color:'orange'},
+ {id:3,district:'สีคิ้ว',name:'ทต.หนองน้ำใส',lat:14.9324,lng:101.5159,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ผช.จพง.ธุรการ 1 ผดด.3 จ้างทั่วไป ผดด.2 คนงาน 2',schools:'ศพด. 1 แห่ง',schoolCount:1,score:89,distHome:206,distWife:300,note:'',link:'https://www.nongnamsaicity.go.th/edu.php',color:'orange'},
+ {id:4,district:'ครบุรี',name:'ทต.แซะ',lat:14.5239,lng:102.2481,struct:'ไม่เปิดเผย ประจำอำเภอ',personnel:'–',schools:'–',schoolCount:0,score:0,distHome:251,distWife:239,note:'ไม่เปิดเผยข้อมูล',link:'',color:'red'},
+ {id:5,district:'ขามสะแกแสง',name:'ทต.หนองหัวฟาน',lat:15.4183,lng:102.2299,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) จพง.ธุรการ 1(ว่าง) ผช.นวช.ศก. 1 คนงาน 1',schools:'รร.เทศบาล 1 + ศพด. 1',schoolCount:2,score:85,distHome:121,distWife:197,note:'',link:'https://nonghuafancity.go.th',color:'orange'},
+ {id:6,district:'หนองบุญมาก',name:'ทต.แหลมทอง',lat:14.7585,lng:102.3148,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 4 ผดด.4 ผช.จพง.1 นักจัดการทั่วไป 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:87,distHome:229,distWife:225,note:'',link:'https://www.laemthongcity.go.th/officer4.php',color:'orange'},
+ {id:7,district:'ห้วยแถลง',name:'อบต.ทับสวาย',lat:15.0102,lng:102.6304,struct:'เจ้าพนักงานธุรการ รักษาราชการแทน ผอ.กอง',personnel:'ผอ.1 จพง.ธุรการ 1 ผช.นวช.กศ 1 ครู 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:93,distHome:190,distWife:173,note:'ติดบุรีรัมย์',link:'https://www.tapsawai.go.th/personnel?dpm=7',color:'orange'},
+ {id:8,district:'จักราช',name:'อบต.หนองพลวง',lat:15.0835,lng:102.3937,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 6(ว่าง 2) ผดด.3 ผช.นวช.กศ 1 จพง.การเงิน 1(ว่าง)',schools:'ศพด. 1 แห่ง',schoolCount:1,score:90,distHome:181,distWife:206,note:'',link:'https://www.nongphluang.go.th/341/division/get/912',color:'orange'},
+ {id:9,district:'จักราช',name:'อบต.จักราช',lat:15.0428,lng:102.4128,struct:'ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 2 จพง.ธุรการ 1(ว่าง) ผช.จพง.1 คนงาน 2',schools:'ศพด. 1 แห่ง',schoolCount:1,score:95,distHome:186,distWife:204,note:'',link:'https://chakkarat.go.th/public/person/data/chart/structure_id/23/menu/1186',color:'green'},
  {id:10,district:'พิมาย',name:'อบต.กระชอน',lat:15.4096,lng:102.6161,struct:'ผอ.ส่งเสริมการเกษตร รักษาราชการแทน ผอ.กอง',personnel:'ผอ.1 ครู 3 ผดด.5 จพง.ธุรการ 1 คนงาน 1 จ้างเหมา 1',schools:'ศพด. 6 แห่ง',schoolCount:6,score:89,distHome:137,distWife:159,note:'',link:'https://www.krachonpimai.go.th/edu.php',color:'orange'},
  {id:11,district:'ด่านขุนทด',name:'อบต.บ้านแปรง',lat:15.3351,lng:101.8120,struct:'จพง.ธุรการ รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ. 1 จพง.ธุรการ 1 ครู 1 ผช.นวช.กศ. 1 ผดด. 2 คนงาน 2 จ้างเหมา 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:84,distHome:134,distWife:267,note:'',link:'https://www.banpranglocal.go.th/data3.php?content_id=20',color:'orange'},
  {id:12,district:'ปักธงชัย',name:'อบต.งิ้ว',lat:14.6875,lng:102.0112,struct:'ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 3 ผช.นวช.กศ.1',schools:'ศพด. 3 แห่ง',schoolCount:3,score:92,distHome:227,distWife:268,note:'',link:'https://www.nguipuk.go.th/info.php?cg=2&ct=2',color:'green'},
@@ -187,105 +278,86 @@ const orgs=[
  {id:32,district:'บำเหน็จณรงค์',name:'อบต.เกาะมะนาว',lat:15.4827,lng:101.6212,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 2(ว่าง 1) ผช.ครู 1 ผดด.1 คนงาน 1 แม่ครัว 1',schools:'ศพด. 1 แห่ง',schoolCount:1,score:89,distHome:138,distWife:291,note:'',link:'https://www.kohmanow.go.th/data.php?content_id=22',color:'orange'},
  {id:33,district:'ซับใหญ่',name:'อบต.ซับใหญ่',lat:15.6372,lng:101.6092,struct:'ผอ.กองสาธารณสุข รักษาราชการแทน ผอ.กอง',personnel:'ผอ. 1 ผช.นวช.กศ.1 ครู 5 ผช.ครู 3 ผดด.3',schools:'ศพด. 4 แห่ง',schoolCount:4,score:89,distHome:127,distWife:276,note:'',link:'https://www.subyai.go.th/data.php?content_id=22',color:'orange'},
  {id:34,district:'หนองบัวระเหว',name:'อบต.โสกปลาดุก',lat:15.7150,lng:101.7411,struct:'ผอ.กองช่าง รักษาราชการแทน ผอ.กองการศึกษา',personnel:'ผอ.1 ครู 2 ผดด.3',schools:'ศพด. 1 แห่ง',schoolCount:1,score:90,distHome:108,distWife:258,note:'',link:'https://www.sokpladuk.go.th/personnel?dpm=7',color:'orange'},
- {id:35,district:'หนองบัวระเหว',name:'ทต.ห้วยแย้',lat:15.8829,lng:101.6623,struct:'ผอ.กองการศึกษา',personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 จพง.การเงิน 1 จ้างเหมา 1 ครู 3 ผดด.7 จ้างเหมา ผดด. 4',schools:'ศพด. 2 แห่ง',schoolCount:2,score:94,distHome:129,distWife:278,note:'',link:'https://huiyae.go.th/252/division/get/1518',color:'green'},
+ {id:35,district:'หนองบัวระเหว',name:'ทต.ห้วยแย้',lat:15.8829,lng:101.6623,struct:'ผอ.กองการศึกษา',personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 จพง.การเงิน 1 ครู 3 ผดด.7 จ้างเหมา ผดด. 4',schools:'ศพด. 2 แห่ง',schoolCount:2,score:94,distHome:129,distWife:278,note:'',link:'https://huiyae.go.th/252/division/get/1518',color:'green'},
 ];
 
-// ── ANALYSIS FUNCTIONS ──
+/* ─── ANALYSIS ─── */
 function analyzeBalance(o){
-  // count personnel from string
-  const p=o.personnel;
   let warn=[],good=[];
-  // structure score
   const structScore={green:100,yellow:70,orange:40,red:0}[o.color]||0;
-  // vacancy check
-  const vacancies=(p.match(/ว่าง/g)||[]).length;
-  // personnel per school
-  const ratio=o.schoolCount>0?Math.round((p.match(/\d+/g)||[]).reduce((a,b)=>a+parseInt(b),0)/o.schoolCount):0;
-  // score
-  const s=o.score;
+  const vacancies=(o.personnel.match(/ว่าง/g)||[]).length;
   if(structScore===100) good.push('มีผู้อำนวยการกองการศึกษา ดูแลสายตรง');
   else if(structScore===70) good.push('รักษาการสายการศึกษา ยังเข้าใจงาน');
   else if(structScore===40) warn.push('รักษาการต่างสาย อาจขาดการนิเทศงานการศึกษาโดยตรง');
   else warn.push('ไม่มีรักษาการ/ไม่เปิดเผย ความเสี่ยงสูง');
   if(vacancies>=2) warn.push(`มีตำแหน่งว่าง ${vacancies} ตำแหน่ง งานอาจตกอยู่กับคุณ`);
   else if(vacancies===1) warn.push('มีตำแหน่งว่าง 1 ตำแหน่ง');
-  else good.push('บุคลากรครบไม่มีตำแหน่งว่าง');
+  else good.push('บุคลากรครบ ไม่มีตำแหน่งว่าง');
   if(o.schoolCount>=5) warn.push(`สถานศึกษา ${o.schoolCount} แห่ง ภาระงานสูง`);
   else if(o.schoolCount>=2) good.push(`สถานศึกษา ${o.schoolCount} แห่ง ปริมาณงานพอเหมาะ`);
   else good.push('สถานศึกษา 1 แห่ง งานไม่หนัก');
-  if(s>=95) good.push(`ผลประเมิน ${s}% ดีเยี่ยม องค์กรมีระเบียบสูง`);
-  else if(s>=90) good.push(`ผลประเมิน ${s}% ดีมาก`);
-  else if(s>=85) warn.push(`ผลประเมิน ${s}% พอใช้`);
-  else if(s>0) warn.push(`ผลประเมิน ${s}% ต่ำกว่าเกณฑ์`);
+  if(o.score>=95) good.push(`ผลประเมิน ${o.score}% ดีเยี่ยม`);
+  else if(o.score>=90) good.push(`ผลประเมิน ${o.score}% ดีมาก`);
+  else if(o.score>=85) warn.push(`ผลประเมิน ${o.score}% พอใช้`);
+  else if(o.score>0) warn.push(`ผลประเมิน ${o.score}% ต่ำกว่าเกณฑ์`);
   else warn.push('ไม่มีข้อมูลผลประเมิน');
-  // overall
-  const overall=Math.round((structScore*0.35)+(Math.max(0,100-vacancies*15)*0.2)+(Math.max(0,100-(o.schoolCount-1)*8)*0.1)+(s*0.35));
-  return {warn,good,overall,structScore,vacancies};
+  const overall=Math.round(structScore*.35+Math.max(0,100-vacancies*15)*.2+Math.max(0,100-(o.schoolCount-1)*8)*.1+o.score*.35);
+  return{warn,good,overall,structScore,vacancies};
 }
+function oc(s){return s>=80?'#10b981':s>=65?'#3b82f6':s>=50?'#eab308':'#ef4444'}
+function sc(s){return s>=95?'#10b981':s>=90?'#3b82f6':s>=85?'#eab308':s>0?'#f97316':'#ef4444'}
 
-function overallColor(score){
-  if(score>=80) return '#10b981';
-  if(score>=65) return '#3b82f6';
-  if(score>=50) return '#eab308';
-  return '#ef4444';
-}
-
-// ── MAP ──
-const map=L.map('map',{zoomControl:true,preferCanvas:true});
-L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',{
-  attribution:'© Google',maxZoom:20,subdomains:['mt0','mt1','mt2','mt3']
-}).addTo(map);
-
-function homeIcon(emoji,color){
-  return L.divIcon({className:'',html:`<div class="hmkr" style="background:${color}">${emoji}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
-}
+/* ─── MAP ─── */
+const map=L.map('map',{zoomControl:true,preferCanvas:true,tap:true});
+L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',{attribution:'© Google',maxZoom:20}).addTo(map);
+function homeIcon(e,c){return L.divIcon({className:'',html:`<div class="hmkr" style="background:${c}">${e}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}
 L.marker([HOME.lat,HOME.lng],{icon:homeIcon('🏠','#3b82f6')}).addTo(map).bindTooltip('<b>บ้านคุณ</b>',{direction:'top'});
 L.marker([WIFE.lat,WIFE.lng],{icon:homeIcon('🏡','#f59e0b')}).addTo(map).bindTooltip('<b>บ้านภรรยา</b>',{direction:'top'});
-
 const markers={};
 orgs.forEach(o=>{
-  const c=CM[o.color]||CM.orange;
+  const c=CM[o.color];
   const icon=L.divIcon({className:'',html:`<div class="cmarker" style="background:${c.bg};border-color:${c.br};color:${c.tx}">${o.score>0?o.score:'?'}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
-  const m=L.marker([o.lat,o.lng],{icon}).addTo(map);
-  m.bindPopup(popup(o),{maxWidth:280});
+  const m=L.marker([o.lat,o.lng],{icon}).addTo(map).bindPopup(buildPopup(o),{maxWidth:270});
   m.on('click',()=>selectOrg(o.id));
   markers[o.id]=m;
 });
 map.fitBounds(orgs.map(o=>[o.lat,o.lng]).concat([[HOME.lat,HOME.lng],[WIFE.lat,WIFE.lng]]),{padding:[30,30]});
 
-function popup(o){
+function buildPopup(o){
   const c=CM[o.color];
   return `<div class="pcontent">
-    <div class="pname">${o.name}</div>
-    <div class="psub">อ.${o.district}</div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="pname">${o.name}</div><div class="psub">อ.${o.district}</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
       <div class="pscore" style="color:${c.bg}">${o.score>0?o.score+'%':'N/A'}</div>
-      <div><div style="font-size:10px;color:#64748b">บ้านคุณ</div><div style="font-size:12px;font-weight:600">${o.distHome} กม.</div></div>
-      <div><div style="font-size:10px;color:#64748b">บ้านภรรยา</div><div style="font-size:12px;font-weight:600">${o.distWife} กม.</div></div>
+      <div><div style="font-size:10px;color:#64748b">บ้านคุณ</div><div style="font-size:12px;font-weight:600">${o.distHome}กม.</div></div>
+      <div><div style="font-size:10px;color:#64748b">บ้านภรรยา</div><div style="font-size:12px;font-weight:600">${o.distWife}กม.</div></div>
     </div>
     <div class="pstruct"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${c.bg};margin-right:4px"></span>${o.struct}</div>
-    ${o.note?`<div style="margin-top:5px;font-size:10px;color:#fca5a5">⚠️ ${o.note}</div>`:''}
-    <div style="margin-top:7px;font-size:10px;color:#475569;text-align:center;cursor:pointer;background:rgba(59,130,246,0.1);padding:3px;border-radius:4px" onclick="selectOrg(${o.id})">ดูรายละเอียด + วิเคราะห์ →</div>
+    ${o.note?`<div style="margin-top:4px;font-size:10px;color:#fca5a5">⚠️ ${o.note}</div>`:''}
+    <div style="margin-top:7px;font-size:11px;color:#3b82f6;text-align:center;cursor:pointer;background:rgba(59,130,246,.1);padding:4px;border-radius:4px" onclick="selectOrg(${o.id})">ดูรายละเอียด + วิเคราะห์ →</div>
   </div>`;
 }
 
-// ── CARDS ──
+/* ─── STATE ─── */
 let cFilter='all',cSort='score_desc',selId=null;
+const sortOpts=['score_desc','score_asc','dist_home','dist_wife'];
+const sortLbls={score_desc:'คะแนน↓',score_asc:'คะแนน↑',dist_home:'บ้านใกล้↑',dist_wife:'ภรรยาใกล้↑'};
 
-function buildCards(){
-  const q=document.getElementById('si').value.toLowerCase();
+/* ─── CARDS ─── */
+function buildCards(listId='olist'){
+  const q=document.getElementById(listId==='olist'?'si':'si2').value.toLowerCase();
   let list=orgs.filter(o=>(cFilter==='all'||o.color===cFilter)&&(!q||o.name.includes(q)||o.district.includes(q)));
   if(cSort==='score_desc') list.sort((a,b)=>b.score-a.score);
   else if(cSort==='score_asc') list.sort((a,b)=>a.score-b.score);
   else if(cSort==='dist_home') list.sort((a,b)=>a.distHome-b.distHome);
   else if(cSort==='dist_wife') list.sort((a,b)=>a.distWife-b.distWife);
-  const el=document.getElementById('olist');
+  const el=document.getElementById(listId);
+  if(!el) return;
   if(!list.length){el.innerHTML='<div class="nores">ไม่พบ อปท.</div>';return;}
-  const sc=(s)=>s>=95?'#10b981':s>=90?'#3b82f6':s>=85?'#eab308':s>0?'#f97316':'#ef4444';
   el.innerHTML=list.map(o=>{
     const c=CM[o.color];const ban=o.note&&o.note.includes('ห้าม');
     const an=analyzeBalance(o);
-    return `<div class="ocard ${o.color}${ban?' banned':''}${selId===o.id?' sel':''}" onclick="selectOrg(${o.id})" id="card-${o.id}">
+    return `<div class="ocard ${o.color}${ban?' banned':''}${selId===o.id?' sel':''}" onclick="selectOrg(${o.id})" id="${listId}-${o.id}">
       <div class="oct">
         <div><div class="oname">${o.name}</div><div class="odist">อ.${o.district}</div></div>
         <div class="sbadge" style="background:${sc(o.score)}22;color:${sc(o.score)}">${o.score>0?o.score+'%':'N/A'}</div>
@@ -293,7 +365,7 @@ function buildCards(){
       <div class="ometa">
         <div class="mtag" style="color:${c.bg};border-color:${c.bg}33;background:${c.bg}11">${c.lb}</div>
         ${ban?'<div class="mtag" style="color:#ef4444;border-color:#ef444433;background:#ef444411">ห้ามไป</div>':''}
-        <div class="mtag" style="color:${overallColor(an.overall)}88;border-color:${overallColor(an.overall)}33;background:${overallColor(an.overall)}11">รวม ${an.overall}/100</div>
+        <div class="mtag" style="color:${oc(an.overall)}88;border-color:${oc(an.overall)}33;background:${oc(an.overall)}11">รวม ${an.overall}/100</div>
       </div>
       <div class="odm"><span>🏠${o.distHome}กม.</span><span>🏡${o.distWife}กม.</span><span>🏫${o.schools}</span></div>
     </div>`;
@@ -305,56 +377,35 @@ function buildCards(){
   document.getElementById('cr').textContent=orgs.filter(o=>o.color==='red').length;
 }
 
-// ── DETAIL ──
-function selectOrg(id){
-  selId=id;
-  const o=orgs.find(x=>x.id===id);
-  if(!o) return;
-  map.setView([o.lat,o.lng],12,{animate:true});
-  markers[id].openPopup();
-  document.querySelectorAll('.ocard').forEach(c=>c.classList.remove('sel'));
-  const card=document.getElementById('card-'+id);
-  if(card){card.classList.add('sel');card.scrollIntoView({behavior:'smooth',block:'nearest'});}
-  showDetail(o);
-}
-
-function showDetail(o){
-  const c=CM[o.color];
-  const sc=o.score>=95?'#10b981':o.score>=90?'#3b82f6':o.score>=85?'#eab308':o.score>0?'#f97316':'#ef4444';
-  const an=analyzeBalance(o);
-  const oc=overallColor(an.overall);
-  const ban=o.note&&o.note.includes('ห้าม');
+/* ─── DETAIL HTML ─── */
+function detailHTML(o){
+  const c=CM[o.color];const ban=o.note&&o.note.includes('ห้าม');
+  const s=o.score;const an=analyzeBalance(o);
+  const scC=sc(s);const ocC=oc(an.overall);
   const navHome=`https://www.google.com/maps/dir/${HOME.lat},${HOME.lng}/${o.lat},${o.lng}`;
   const navWife=`https://www.google.com/maps/dir/${WIFE.lat},${WIFE.lng}/${o.lat},${o.lng}`;
-  const verdictText=an.overall>=80?'องค์กรมีสภาพแวดล้อมเหมาะสม เหมาะสำหรับการเริ่มงาน':an.overall>=65?'ค่อนข้างดี มีข้อควรระวังบางด้าน':an.overall>=50?'มีจุดเสี่ยง ควรตรวจสอบเพิ่มเติม':'ความเสี่ยงสูง แนะนำทบทวนตัวเลือกนี้';
-  const verdictBg=an.overall>=80?'rgba(16,185,129,.08)':an.overall>=65?'rgba(59,130,246,.08)':an.overall>=50?'rgba(234,179,8,.08)':'rgba(239,68,68,.08)';
-  const verdictBr=an.overall>=80?'rgba(16,185,129,.25)':an.overall>=65?'rgba(59,130,246,.25)':an.overall>=50?'rgba(234,179,8,.25)':'rgba(239,68,68,.25)';
-
-  document.getElementById('dpTitle').textContent=o.name;
-  document.getElementById('db').innerHTML=`
+  const vt=an.overall>=80?'🟢 แนะนำ':an.overall>=65?'🔵 พิจารณาได้':an.overall>=50?'🟡 มีข้อควรระวัง':'🔴 ไม่แนะนำ';
+  const vd=an.overall>=80?'องค์กรมีสภาพแวดล้อมเหมาะสม เหมาะสำหรับการเริ่มงาน':an.overall>=65?'ค่อนข้างดี มีข้อควรระวังบางด้าน':an.overall>=50?'มีจุดเสี่ยง ควรตรวจสอบเพิ่มเติม':'ความเสี่ยงสูง แนะนำทบทวนตัวเลือกนี้';
+  const vbg=an.overall>=80?'rgba(16,185,129,.08)':an.overall>=65?'rgba(59,130,246,.08)':an.overall>=50?'rgba(234,179,8,.08)':'rgba(239,68,68,.08)';
+  const vbr=an.overall>=80?'rgba(16,185,129,.25)':an.overall>=65?'rgba(59,130,246,.25)':an.overall>=50?'rgba(234,179,8,.25)':'rgba(239,68,68,.25)';
+  return `
     <div class="sring">
-      <div class="ring" style="background:${sc}22;color:${sc};border:3px solid ${sc}">${o.score>0?o.score+'%':'N/A'}</div>
+      <div class="ring" style="background:${scC}22;color:${scC};border:3px solid ${scC}">${s>0?s+'%':'N/A'}</div>
       <div class="rti">
         <div class="rname">${o.name}</div>
-        <div class="rdist">อำเภอ${o.district} • นครราชสีมา</div>
+        <div class="rdist">อำเภอ${o.district}</div>
         <div class="rtag" style="background:${c.bg}22;color:${c.bg};border:1px solid ${c.bg}33">${c.lb}</div>
       </div>
     </div>
-
-    <!-- NAV BUTTONS -->
     <a class="lbtn nav" href="${navHome}" target="_blank">🧭 นำทางจากบ้านคุณ (${o.distHome} กม.)</a>
     <a class="lbtn nav" href="${navWife}" target="_blank">🧭 นำทางจากบ้านภรรยา (${o.distWife} กม.)</a>
-
-    <!-- TAB -->
     <div style="margin-top:11px">
-      <div class="navtab">
-        <button class="active" onclick="switchTab(0,this)">📋 ข้อมูล</button>
-        <button onclick="switchTab(1,this)">🔬 วิเคราะห์</button>
-        <button onclick="switchTab(2,this)">📊 คะแนนรวม</button>
+      <div class="navtab" id="ntab-${o.id}">
+        <button class="active" onclick="switchTab(${o.id},0,this)">📋 ข้อมูล</button>
+        <button onclick="switchTab(${o.id},1,this)">🔬 วิเคราะห์</button>
+        <button onclick="switchTab(${o.id},2,this)">📊 คะแนน</button>
       </div>
-
-      <!-- TAB 0: INFO -->
-      <div class="analysis-section show" id="tab0">
+      <div id="t0-${o.id}" class="analysis-section show">
         <div class="stitle">🏛️ โครงสร้างกองการศึกษา</div>
         <div class="sbox2">
           <div class="sstatus"><span style="font-size:16px">${{green:'✅',yellow:'🟡',orange:'🟠',red:'🔴'}[o.color]}</span><span style="color:${c.bg}">${c.lb}</span></div>
@@ -365,7 +416,7 @@ function showDetail(o){
         <div class="pbox">${o.personnel||'–'}</div>
         <div class="stitle">📊 ข้อมูลสำคัญ</div>
         <div class="sbox2" style="padding:4px 8px">
-          <div class="irow"><span class="lbl">📋 ผลประเมิน</span><span class="val" style="color:${sc}">${o.score>0?o.score+'%':'ไม่มีข้อมูล'}</span></div>
+          <div class="irow"><span class="lbl">📋 ผลประเมิน</span><span class="val" style="color:${scC}">${s>0?s+'%':'ไม่มีข้อมูล'}</span></div>
           <div class="irow"><span class="lbl">🏫 สถานศึกษา</span><span class="val">${o.schools}</span></div>
           <div class="irow"><span class="lbl">🏠 บ้านคุณ</span><span class="val">${o.distHome} กม.</span></div>
           <div class="irow"><span class="lbl">🏡 บ้านภรรยา</span><span class="val">${o.distWife} กม.</span></div>
@@ -373,118 +424,131 @@ function showDetail(o){
         ${o.note?`<div class="nbox ${ban?'':'warn'}">⚠️ ${o.note}</div>`:''}
         ${o.link?`<a class="lbtn" href="${o.link}" target="_blank">🔗 เว็บกองการศึกษา →</a>`:''}
       </div>
-
-      <!-- TAB 1: ANALYSIS -->
-      <div class="analysis-section" id="tab1">
+      <div id="t1-${o.id}" class="analysis-section">
         <div class="stitle">✅ จุดเด่น</div>
-        ${an.good.map(g=>`<div class="sbox2" style="padding:8px 11px;margin-bottom:6px;border-color:rgba(16,185,129,.2)">
-          <div style="display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.5">
-            <span style="color:var(--green);flex-shrink:0">✓</span><span>${g}</span>
-          </div></div>`).join('')}
+        ${an.good.map(g=>`<div class="sbox2" style="padding:8px 11px;margin-bottom:6px;border-color:rgba(16,185,129,.2)"><div style="display:flex;gap:7px;font-size:12px;line-height:1.6"><span style="color:var(--green)">✓</span><span>${g}</span></div></div>`).join('')}
         <div class="stitle">⚠️ ข้อควรระวัง</div>
-        ${an.warn.length?an.warn.map(w=>`<div class="sbox2" style="padding:8px 11px;margin-bottom:6px;border-color:rgba(245,158,11,.2)">
-          <div style="display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.5">
-            <span style="color:var(--yellow);flex-shrink:0">△</span><span>${w}</span>
-          </div></div>`).join(''):'<div style="font-size:12px;color:var(--muted);padding:4px 0">ไม่พบข้อควรระวัง</div>'}
+        ${an.warn.length?an.warn.map(w=>`<div class="sbox2" style="padding:8px 11px;margin-bottom:6px;border-color:rgba(245,158,11,.2)"><div style="display:flex;gap:7px;font-size:12px;line-height:1.6"><span style="color:var(--yellow)">△</span><span>${w}</span></div></div>`).join(''):'<div style="font-size:12px;color:var(--muted);padding:4px 0">ไม่พบข้อควรระวัง</div>'}
         <div class="stitle">💡 ความสมดุลบุคลากร</div>
         <div class="bbar-wrap">
-          <div class="bbar-row">
-            <div class="bbar-label"><span>โครงสร้างหัวหน้ากอง</span><span style="color:${c.bg}">${an.structScore}%</span></div>
-            <div class="bbar-track"><div class="bbar-fill" style="width:${an.structScore}%;background:${c.bg}"></div></div>
-          </div>
-          <div class="bbar-row">
-            <div class="bbar-label"><span>ความสมบูรณ์บุคลากร</span><span style="color:${Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'}">${Math.max(0,100-an.vacancies*20)}%</span></div>
-            <div class="bbar-track"><div class="bbar-fill" style="width:${Math.max(0,100-an.vacancies*20)}%;background:${Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'}"></div></div>
-          </div>
-          <div class="bbar-row">
-            <div class="bbar-label"><span>ปริมาณงาน (น้อย=ดี)</span><span style="color:${Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'}">${Math.max(0,100-(o.schoolCount-1)*12)}%</span></div>
-            <div class="bbar-track"><div class="bbar-fill" style="width:${Math.max(0,100-(o.schoolCount-1)*12)}%;background:${Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'}"></div></div>
-          </div>
-          <div class="bbar-row" style="margin-bottom:0">
-            <div class="bbar-label"><span>ผลประเมิน อปท.</span><span style="color:${sc}">${o.score>0?o.score+'%':'N/A'}</span></div>
-            <div class="bbar-track"><div class="bbar-fill" style="width:${o.score}%;background:${sc}"></div></div>
-          </div>
+          ${[['โครงสร้างหัวหน้ากอง',an.structScore,c.bg],
+             ['ความสมบูรณ์บุคลากร',Math.max(0,100-an.vacancies*20),Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'],
+             ['ปริมาณงาน (น้อย=ดี)',Math.max(0,100-(o.schoolCount-1)*12),Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'],
+             ['ผลประเมิน อปท.',s,scC]
+          ].map(([label,val,color])=>`<div class="bbar-row"><div class="bbar-label"><span>${label}</span><span style="color:${color}">${val}%</span></div><div class="bbar-track"><div class="bbar-fill" style="width:${val}%;background:${color}"></div></div></div>`).join('')}
         </div>
       </div>
-
-      <!-- TAB 2: SCORE -->
-      <div class="analysis-section" id="tab2">
-        <div class="stitle">🏆 คะแนนรวมสำหรับการเลือก</div>
+      <div id="t2-${o.id}" class="analysis-section">
+        <div class="stitle">🏆 คะแนนรวม</div>
         <div class="overall-card">
           <div style="text-align:center;margin-bottom:10px">
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:700;color:${oc}">${an.overall}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:38px;font-weight:700;color:${ocC}">${an.overall}</div>
             <div style="font-size:11px;color:var(--muted)">คะแนนเต็ม 100</div>
           </div>
-          <div class="oc-row">
-            <div class="oc-score" style="color:${c.bg}">${an.structScore}</div>
-            <div class="oc-bar"><div class="oc-fill" style="width:${an.structScore}%;background:${c.bg}"></div></div>
-            <div class="oc-label">โครงสร้าง (35%)</div>
-          </div>
-          <div class="oc-row">
-            <div class="oc-score" style="color:${Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'}">${Math.max(0,100-an.vacancies*20)}</div>
-            <div class="oc-bar"><div class="oc-fill" style="width:${Math.max(0,100-an.vacancies*20)}%;background:${Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'}"></div></div>
-            <div class="oc-label">บุคลากร (20%)</div>
-          </div>
-          <div class="oc-row">
-            <div class="oc-score" style="color:${Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'}">${Math.max(0,100-(o.schoolCount-1)*12)}</div>
-            <div class="oc-bar"><div class="oc-fill" style="width:${Math.max(0,100-(o.schoolCount-1)*12)}%;background:${Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'}"></div></div>
-            <div class="oc-label">ภาระงาน (10%)</div>
-          </div>
-          <div class="oc-row" style="margin-bottom:0">
-            <div class="oc-score" style="color:${sc}">${o.score}</div>
-            <div class="oc-bar"><div class="oc-fill" style="width:${o.score}%;background:${sc}"></div></div>
-            <div class="oc-label">ประเมิน (35%)</div>
-          </div>
+          ${[['โครงสร้าง(35%)',an.structScore,c.bg],
+             ['บุคลากร(20%)',Math.max(0,100-an.vacancies*20),Math.max(0,100-an.vacancies*20)>=80?'#10b981':'#f97316'],
+             ['ภาระงาน(10%)',Math.max(0,100-(o.schoolCount-1)*12),Math.max(0,100-(o.schoolCount-1)*12)>=80?'#10b981':'#f97316'],
+             ['ประเมิน(35%)',s,scC]
+          ].map(([label,val,color])=>`<div class="oc-row"><div class="oc-score" style="color:${color}">${val}</div><div class="oc-bar"><div class="oc-fill" style="width:${val}%;background:${color}"></div></div><div class="oc-label">${label}</div></div>`).join('')}
         </div>
-        <div class="verdict-box" style="background:${verdictBg};border-color:${verdictBr};color:${oc}">
-          <strong>${an.overall>=80?'🟢 แนะนำ':an.overall>=65?'🔵 พิจารณาได้':an.overall>=50?'🟡 มีข้อควรระวัง':'🔴 ไม่แนะนำ'}</strong><br>
-          ${verdictText}
-        </div>
-        <div class="stitle">📍 ระยะทางเปรียบเทียบ</div>
+        <div class="verdict-box" style="background:${vbg};border-color:${vbr};color:${ocC}"><strong>${vt}</strong><br>${vd}</div>
+        <div class="stitle">📍 ระยะทาง</div>
         <div class="sbox2" style="padding:4px 8px">
           <div class="irow"><span class="lbl">🏠 จากบ้านคุณ</span><span class="val">${o.distHome} กม.</span></div>
           <div class="irow"><span class="lbl">🏡 จากบ้านภรรยา</span><span class="val">${o.distWife} กม.</span></div>
           <div class="irow"><span class="lbl">📐 เฉลี่ย</span><span class="val">${Math.round((o.distHome+o.distWife)/2)} กม.</span></div>
         </div>
       </div>
-    </div>
-  `;
-  document.getElementById('dp').classList.remove('hidden');
+    </div>`;
 }
 
-function switchTab(idx,btn){
-  document.querySelectorAll('.analysis-section').forEach((s,i)=>{
-    s.classList.toggle('show',i===idx);
-  });
-  document.querySelectorAll('.navtab button').forEach(b=>b.classList.remove('active'));
+function switchTab(id,idx,btn){
+  for(let i=0;i<3;i++){const el=document.getElementById(`t${i}-${id}`);if(el)el.classList.toggle('show',i===idx);}
+  btn.closest('.navtab').querySelectorAll('button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+}
+
+/* ─── SELECT ─── */
+function selectOrg(id){
+  selId=id;
+  const o=orgs.find(x=>x.id===id);
+  if(!o) return;
+  map.setView([o.lat,o.lng],12,{animate:true});
+  if(markers[id]) markers[id].openPopup();
+  document.querySelectorAll('.ocard').forEach(c=>c.classList.remove('sel'));
+  ['olist','olist2'].forEach(lid=>{const el=document.getElementById(`${lid}-${id}`);if(el){el.classList.add('sel');el.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+  if(window.innerWidth<=768){
+    // mobile: show detail sheet
+    document.getElementById('sheetTitle').textContent=o.name;
+    document.getElementById('sheetBody').innerHTML=detailHTML(o);
+    showSheet('sheetDetail');
+  } else {
+    // desktop/tablet: side panel
+    document.getElementById('dpTitle').textContent=o.name;
+    document.getElementById('db').innerHTML=detailHTML(o);
+    document.getElementById('dp').classList.remove('hidden');
+  }
 }
 
 function closeDetail(){
   document.getElementById('dp').classList.add('hidden');
-  selId=null;
-  document.querySelectorAll('.ocard').forEach(c=>c.classList.remove('sel'));
+  selId=null;document.querySelectorAll('.ocard').forEach(c=>c.classList.remove('sel'));
 }
 
-const sortOpts=['score_desc','score_asc','dist_home','dist_wife'];
-const sortLbls={score_desc:'คะแนน↓',score_asc:'คะแนน↑',dist_home:'บ้านใกล้↑',dist_wife:'ภรรยาใกล้↑'};
-function cycleSort(){
-  cSort=sortOpts[(sortOpts.indexOf(cSort)+1)%sortOpts.length];
-  document.getElementById('sl').textContent=sortLbls[cSort];
-  buildCards();
-}
+/* ─── FILTER/SORT ─── */
 function setFilter(f,el){
   cFilter=f;
   document.querySelectorAll('.li').forEach(i=>i.classList.remove('active'));
   el.classList.add('active');
-  orgs.forEach(o=>{
-    const m=markers[o.id];if(!m)return;
-    if(f==='all'||o.color===f){if(!map.hasLayer(m))map.addLayer(m);}
-    else{if(map.hasLayer(m))map.removeLayer(m);}
-  });
-  buildCards();
+  orgs.forEach(o=>{const m=markers[o.id];if(!m)return;if(f==='all'||o.color===f){if(!map.hasLayer(m))map.addLayer(m);}else{if(map.hasLayer(m))map.removeLayer(m);}});
+  buildCards('olist');buildCards('olist2');
 }
-buildCards();
+function cycleSort(){
+  cSort=sortOpts[(sortOpts.indexOf(cSort)+1)%sortOpts.length];
+  document.getElementById('sl').textContent=sortLbls[cSort];
+  const sl2=document.getElementById('sl2');if(sl2)sl2.textContent=sortLbls[cSort];
+  buildCards('olist');buildCards('olist2');
+}
+
+/* ─── RESPONSIVE CONTROLS ─── */
+let sidebarOpen=true;
+function toggleSidebar(){
+  sidebarOpen=!sidebarOpen;
+  const sb=document.getElementById('sidebar');const fab=document.getElementById('fabList');
+  sb.classList.toggle('collapsed',!sidebarOpen);
+  fab.classList.toggle('open',sidebarOpen);
+  fab.textContent=sidebarOpen?'✕ ปิด':'☰ รายการ';
+  setTimeout(()=>map.invalidateSize(),310);
+}
+
+/* ─── MOBILE TABS ─── */
+let mobileView=0;
+function mobileTab(idx){
+  mobileView=idx;
+  ['bn0','bn1','bn2'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.classList.toggle('active',i===idx);});
+  if(idx===0){closeSheet();}
+  else if(idx===1){buildCards('olist2');showSheet('sheetList');}
+  else if(idx===2){
+    if(selId){const o=orgs.find(x=>x.id===selId);if(o){document.getElementById('sheetTitle').textContent=o.name;document.getElementById('sheetBody').innerHTML=detailHTML(o);showSheet('sheetDetail');}}
+    else{alert('กดเลือก อปท. บนแผนที่ก่อนดูรายละเอียดครับ');}
+  }
+}
+function showSheet(id){
+  ['sheetList','sheetDetail'].forEach(sid=>{const s=document.getElementById(sid);s.classList.toggle('show',sid===id);});
+  document.getElementById('overlay').classList.add('show');
+}
+function closeSheet(){
+  document.querySelectorAll('.bottom-sheet').forEach(s=>s.classList.remove('show'));
+  document.getElementById('overlay').classList.remove('show');
+  document.querySelectorAll('.bnav-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  mobileView=0;
+}
+
+/* ─── INIT ─── */
+buildCards('olist');
+buildCards('olist2');
+// tablet: hide sidebar by default
+if(window.innerWidth<=1100&&window.innerWidth>768){toggleSidebar();toggleSidebar();}
 </script>
 </body>
 </html>
