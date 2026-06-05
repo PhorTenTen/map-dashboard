@@ -197,6 +197,7 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
   </div>
   <button class="fab fl" id="fabL" onclick="togSB()">☰ รายการ</button>
   <button class="fab fr" onclick="togRP()">🎯 รัศมี</button>
+  <button class="fab" style="top:52px;right:10px;background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:#10b981" onclick="togSim()">🏆 Simulator</button>
   <div class="rp" id="rp">
     <div class="rpt">🎯 วงรัศมีระยะทาง</div>
     <label class="rpr"><input type="checkbox" id="ckH" checked onchange="drawR()" style="accent-color:#3b82f6;width:14px;height:14px"><span style="color:#93c5fd">🏠 บ้านคุณ (เส้นทึบ)</span></label>
@@ -210,6 +211,54 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
     </div>
   </div>
 </div>
+<!-- SIMULATOR MODAL -->
+<div id="simOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;overflow-y:auto;padding:20px 10px">
+<div style="max-width:780px;margin:0 auto;background:#111827;border:1px solid #1e3050;border-radius:16px;overflow:hidden">
+  <div style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(59,130,246,.1));padding:16px 20px;border-bottom:1px solid #1e3050;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:16px;font-weight:700">🏆 Simulator การแย่งที่ — ลำดับ 24–58</div>
+      <div style="font-size:11px;color:#64748b;margin-top:2px">ประมาณการว่าใครจะเลือก อปท. ไหน เพื่อดูว่าลำดับที่ 40 (คุณ) เหลืออะไร</div>
+    </div>
+    <button onclick="togSim()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#ef4444;cursor:pointer;font-size:13px;padding:6px 12px;font-family:Sarabun,sans-serif">✕ ปิด</button>
+  </div>
+  <!-- LEGEND -->
+  <div style="padding:12px 20px;border-bottom:1px solid #1e3050;display:flex;gap:16px;flex-wrap:wrap;font-size:11px">
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(239,68,68,.2);border:1px solid #ef4444"></div>ลำดับก่อนคุณ (24-39) — เลือกก่อน</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(16,185,129,.2);border:1px solid #10b981"></div>คุณ (ลำดับ 40) 🎯</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(100,116,139,.15);border:1px solid #475569"></div>ลำดับหลังคุณ (41-58)</div>
+  </div>
+  <!-- TABLE -->
+  <div style="padding:16px 20px">
+    <div style="font-size:12px;color:#64748b;margin-bottom:10px">💡 คลิกชื่อ อปท. ที่คาดว่าแต่ละคนจะเลือก — ระบบจะไฮไลต์ อปท. ที่ยังว่างให้คุณ</div>
+    <div style="overflow-x:auto">
+    <table id="simTable" style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead>
+        <tr style="background:#1a2235">
+          <th style="padding:8px 10px;text-align:left;border-bottom:1px solid #1e3050;font-weight:600;white-space:nowrap">ลำดับ</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:1px solid #1e3050;font-weight:600">จังหวัดที่อยู่</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:1px solid #1e3050;font-weight:600">หมายเหตุ</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:1px solid #1e3050;font-weight:600">คาดว่าจะเลือก อปท.</th>
+          <th style="padding:8px 10px;text-align:center;border-bottom:1px solid #1e3050;font-weight:600">สถานะ</th>
+        </tr>
+      </thead>
+      <tbody id="simBody"></tbody>
+    </table>
+    </div>
+    <!-- RESULT BOX -->
+    <div id="simResult" style="margin-top:16px;display:none">
+      <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:14px">
+        <div style="font-size:13px;font-weight:700;color:#10b981;margin-bottom:8px">🎯 อปท. ที่คาดว่ายังว่างสำหรับลำดับที่ 40 (คุณ)</div>
+        <div id="simAvail" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+      <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:14px;margin-top:10px">
+        <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:8px">⚠️ อปท. ที่ถูกเลือกไปก่อนแล้ว</div>
+        <div id="simTaken" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- END SIMULATOR MODAL -->
 <div class="bn" id="bn">
   <div class="bni">
     <button class="bnb a" id="bn0" onclick="mbTab(0)"><span class="ico">🗺️</span>แผนที่</button>
@@ -259,40 +308,40 @@ var RC=['#10b981','#3b82f6','#06b6d4','#eab308','#f97316','#ef4444'];
 // ORG DATA
 // ══════════════════════════════════════════════════
 var orgs=[
-{id:1, district:'เมืองนครราชสีมา',name:'ทน.นครราชสีมา',   lat:14.9737,lng:102.0857,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'โครงสร้างแยกตามสายงานได้ชัด',                                       schools:'–',           sc:0, score:90,dH:190,dW:228,note:'',link:'https://www.koratcity.go.th',color:'orange'},
-{id:3, district:'สีคิ้ว',          name:'ทต.หนองน้ำใส',    lat:14.9324,lng:101.5159,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ผช.จพง.ธุรการ 1 ผดด.3 จ้างทั่วไป ผดด.2 คนงาน 2',           schools:'ศพด. 1 แห่ง',sc:1, score:89,dH:206,dW:300,note:'',link:'',color:'orange'},
+{id:1, district:'เมืองนครราชสีมา',name:'ทน.นครราชสีมา',   lat:14.9737,lng:102.0857,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'โครงสร้างแยกตามสายงานได้ชัด',                                       schools:'–',           sc:0, score:90,dH:190,dW:228,note:'',link:'https://www.koratcity.go.th/internal-depart/edu',color:'orange'},
+{id:3, district:'สีคิ้ว',          name:'ทต.หนองน้ำใส',    lat:14.9324,lng:101.5159,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ผช.จพง.ธุรการ 1 ผดด.3 จ้างทั่วไป ผดด.2 คนงาน 2',           schools:'ศพด. 1 แห่ง',sc:1, score:89,dH:206,dW:300,note:'',link:'https://www.nongnamsaicity.go.th/edu.php',color:'orange'},
 {id:4, district:'ครบุรี',           name:'ทต.แซะ',           lat:14.5239,lng:102.2481,struct:'ไม่เปิดเผย',                                   personnel:'–',                                                                 schools:'–',           sc:0, score:0, dH:251,dW:239,note:'ไม่เปิดเผยข้อมูล',link:'',color:'red'},
-{id:5, district:'ขามสะแกแสง',      name:'ทต.หนองหัวฟาน',   lat:15.4183,lng:102.2299,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) จพง.ธุรการ 1(ว่าง) ผช.นวช.ศก. 1 คนงาน 1',schools:'รร.1+ศพด.1',  sc:2, score:85,dH:121,dW:197,note:'',link:'',color:'orange'},
-{id:6, district:'หนองบุญมาก',       name:'ทต.แหลมทอง',       lat:14.7585,lng:102.3148,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 4 ผดด.4 ผช.จพง.1 นักจัดการทั่วไป 1',                   schools:'ศพด. 1 แห่ง',sc:1, score:87,dH:229,dW:225,note:'',link:'',color:'orange'},
-{id:7, district:'ห้วยแถลง',         name:'อบต.ทับสวาย',      lat:15.0102,lng:102.6304,struct:'เจ้าพนักงานธุรการ รักษาราชการแทน ผอ.กอง',    personnel:'ผอ.1 จพง.ธุรการ 1 ผช.นวช.กศ 1 ครู 1',                            schools:'ศพด. 1 แห่ง',sc:1, score:93,dH:190,dW:173,note:'ติดบุรีรัมย์',link:'',color:'orange'},
-{id:8, district:'จักราช',            name:'อบต.หนองพลวง',     lat:15.0835,lng:102.3937,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 6(ว่าง 2) ผดด.3 ผช.นวช.กศ 1 จพง.การเงิน 1(ว่าง)',     schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:181,dW:206,note:'',link:'',color:'orange'},
+{id:5, district:'ขามสะแกแสง',      name:'ทต.หนองหัวฟาน',   lat:15.4183,lng:102.2299,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) จพง.ธุรการ 1(ว่าง) ผช.นวช.ศก. 1 คนงาน 1',schools:'รร.1+ศพด.1',  sc:2, score:85,dH:121,dW:197,note:'',link:'https://nonghuafancity.go.th/%E0%B8%9C%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3/%e0%b8%81%e0%b8%ad%e0%b8%87%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%a8%e0%b8%b6%e0%b8%81%e0%b8%a9%e0%b8%b2/',color:'orange'},
+{id:6, district:'หนองบุญมาก',       name:'ทต.แหลมทอง',       lat:14.7585,lng:102.3148,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 4 ผดด.4 ผช.จพง.1 นักจัดการทั่วไป 1',                   schools:'ศพด. 1 แห่ง',sc:1, score:87,dH:229,dW:225,note:'',link:'https://www.laemthongcity.go.th/officer4.php',color:'orange'},
+{id:7, district:'ห้วยแถลง',         name:'อบต.ทับสวาย',      lat:15.0102,lng:102.6304,struct:'เจ้าพนักงานธุรการ รักษาราชการแทน ผอ.กอง',    personnel:'ผอ.1 จพง.ธุรการ 1 ผช.นวช.กศ 1 ครู 1',                            schools:'ศพด. 1 แห่ง',sc:1, score:93,dH:190,dW:173,note:'ติดบุรีรัมย์',link:'https://www.tapsawai.go.th/personnel?dpm=7',color:'orange'},
+{id:8, district:'จักราช',            name:'อบต.หนองพลวง',     lat:15.0835,lng:102.3937,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 6(ว่าง 2) ผดด.3 ผช.นวช.กศ 1 จพง.การเงิน 1(ว่าง)',     schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:181,dW:206,note:'',link:'https://www.nongphluang.go.th/341/division/get/912',color:'orange'},
 {id:9, district:'จักราช',            name:'อบต.จักราช',        lat:15.0428,lng:102.4128,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 2 จพง.ธุรการ 1(ว่าง) ผช.จพง.1 คนงาน 2',                schools:'ศพด. 1 แห่ง',sc:1, score:95,dH:186,dW:204,note:'',link:'https://chakkarat.go.th',color:'green'},
-{id:10,district:'พิมาย',             name:'อบต.กระชอน',        lat:15.4096,lng:102.6161,struct:'ผอ.ส่งเสริมการเกษตร รักษาราชการแทน ผอ.กอง',  personnel:'ผอ.1 ครู 3 ผดด.5 จพง.ธุรการ 1 คนงาน 1 จ้างเหมา 1',              schools:'ศพด. 6 แห่ง',sc:6, score:89,dH:137,dW:159,note:'',link:'',color:'orange'},
-{id:11,district:'ด่านขุนทด',         name:'อบต.บ้านแปรง',      lat:15.3351,lng:101.8120,struct:'จพง.ธุรการ รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 จพง.ธุรการ 1 ครู 1 ผช.นวช.กศ. 1 ผดด.2 คนงาน 2 จ้างเหมา 1',schools:'ศพด. 1 แห่ง',sc:1, score:84,dH:134,dW:267,note:'',link:'',color:'orange'},
-{id:12,district:'ปักธงชัย',          name:'อบต.งิ้ว',           lat:14.6875,lng:102.0112,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 3 ผช.นวช.กศ.1',                                          schools:'ศพด. 3 แห่ง',sc:3, score:92,dH:227,dW:268,note:'',link:'',color:'green'},
-{id:13,district:'ปักธงชัย',          name:'อบต.ธงชัยเหนือ',    lat:14.7611,lng:102.0321,struct:'หน.ฝ่ายบริหารการศึกษา รักษาราชการ ผอ.กอง',    personnel:'ผอ.1 หน.ฝ่าย 1 ครู 1 ผดด.1 จพง.ธุรการ 1',                        schools:'ศพด. 1 แห่ง',sc:1, score:96,dH:218,dW:258,note:'',link:'',color:'yellow'},
-{id:14,district:'วังน้ำเขียว',       name:'อบต.ไทยสามัคคี',    lat:14.3588,lng:101.9221,struct:'ผอ.กองคลัง รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 ครู 3 ผดด.3 ผช.จพง.ธุรการ 1',                               schools:'ศพด. 2 แห่ง',sc:2, score:85,dH:274,dW:315,note:'',link:'',color:'orange'},
-{id:15,district:'โนนสูง',            name:'อบต.ดอนชมพู',       lat:15.2001,lng:102.3545,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 3 ผดด.3 คนงาน 1',                                        schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:156,dW:188,note:'',link:'',color:'orange'},
-{id:16,district:'บ้านเหลื่อม',       name:'อบต.โคกกระเบื้อง',  lat:15.5753,lng:102.2064,struct:'ไม่มีรักษาการ ว่าง',                            personnel:'ผอ.1 ครู 8(ว่าง 2) ผดด.3 ผช.นวช.กศ.1',                           schools:'ศพด. 4 แห่ง',sc:4, score:90,dH:95, dW:199,note:'ไม่มีรักษาการ',link:'',color:'red'},
-{id:17,district:'โชคชัย',            name:'อบต.พลับพลา',       lat:14.7141,lng:102.1478,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 1(ว่าง) ผช.จพง.ธุรการ 1 ผช.ครู 1 ผดด.1 จ้างเหมา 2',   schools:'ศพด. 2 แห่ง',sc:2, score:92,dH:225,dW:243,note:'',link:'',color:'green'},
-{id:18,district:'ปากช่อง',           name:'อบต.หนองสาหร่าย',   lat:14.7161,lng:101.4370,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) ครู 2 ผดด.10',                              schools:'ศพด. 5 แห่ง',sc:5, score:89,dH:233,dW:318,note:'',link:'',color:'orange'},
-{id:19,district:'โนนสูง',            name:'อบต.จันอัด',         lat:15.1460,lng:102.1622,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ผดด.3',                                                       schools:'ศพด. 1 แห่ง',sc:1, score:96,dH:174,dW:213,note:'',link:'',color:'green'},
-{id:20,district:'จักราช',            name:'อบต.หินโคน',         lat:15.0020,lng:102.5066,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 1 จพง.ธุรการ 1 ผช.จพง.ธุรการ 1 ผดด.2 จ้างเหมา 1',     schools:'ศพด. 2 แห่ง',sc:2, score:97,dH:189,dW:187,note:'',link:'',color:'green'},
-{id:21,district:'ชุมพวง',            name:'อบต.ท่าลาด',         lat:15.2557,lng:102.7276,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',         personnel:'ผอ.1 ครู 5(ว่าง 3) ผช.นวช.กศ.1 ผดด.13(ว่าง 2) พนง.ขับรถ 1',   schools:'ศพด. 5 แห่ง',sc:5, score:86,dH:167,dW:148,note:'ห้ามไป ⚠️',link:'',color:'red'},
-{id:22,district:'โชคชัย',            name:'อบต.โชคชัย',         lat:14.7663,lng:102.1681,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 1 จพง.ธุรการ 1 ผช.จพง.ธุรการ 1 ผช.ครู 3 ผดด.4',       schools:'ศพด. 1 แห่ง',sc:1, score:88,dH:219,dW:251,note:'',link:'',color:'orange'},
-{id:23,district:'พิมาย',             name:'อบต.ดงใหญ่',         lat:15.3356,lng:102.5943,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 4 ผช.นวช.กศ.1 ผช.ครู 2 ผดด.4 คนงาน 3 จ้างเหมา 4',    schools:'ศพด. 5 แห่ง',sc:5, score:93,dH:143,dW:164,note:'',link:'',color:'green'},
-{id:24,district:'พระทองคำ',          name:'อบต.หนองหอย',        lat:15.3204,lng:102.0562,struct:'ไม่มีรักษาการ ว่าง',                            personnel:'ผอ.1 ครู 3 ผช.จพง.ธุรการ 1 ผดด.3 คนงาน 1',                      schools:'ศพด. 3 แห่ง',sc:3, score:86,dH:127,dW:231,note:'ไม่มีรักษาการ',link:'',color:'red'},
-{id:25,district:'ปักธงชัย',          name:'อบต.ตะขบ',            lat:14.6624,lng:101.8798,struct:'หน.ฝ่ายบริหารการศึกษา รักษาราชการ ผอ.กอง',    personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 ครู 3 ผดด.3 คนงาน 1',               schools:'ศพด. 3 แห่ง',sc:3, score:91,dH:239,dW:282,note:'',link:'',color:'yellow'},
-{id:26,district:'ปักธงชัย',          name:'ทต.บ่อปลาทอง',       lat:14.6339,lng:101.8845,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 2(ว่าง 2) ผช.ครู 1 ผดด.3 จ้างเหมา 2 นักการ 1',         schools:'ศพด. 2 แห่ง',sc:2, score:92,dH:238,dW:285,note:'',link:'',color:'green'},
-{id:27,district:'ปักธงชัย',          name:'ทต.ลำนางแก้ว',       lat:14.6000,lng:101.8856,struct:'นวก.การเงินและบัญชี รักษาราชการแทน ผอ.กอง',   personnel:'ผอ.1 ครู 2 นวก.การเงิน 1 ผดด.2 ผช.จพง.ธุรการ 1',                schools:'ศพด. 2 แห่ง',sc:2, score:89,dH:238,dW:295,note:'',link:'',color:'orange'},
-{id:28,district:'โนนสูง',            name:'อบต.พลสงคราม',       lat:15.3445,lng:102.3022,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 2(ว่าง 1) ผช.จพง.พัสดุ 1',                              schools:'ศพด. 2 แห่ง',sc:2, score:98,dH:134,dW:191,note:'นายกจบบริหารท้องถิ่น',link:'',color:'green'},
-{id:29,district:'เนินสง่า',          name:'อบต.กะฮาด',           lat:15.6435,lng:102.0139,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 2 ผดด.5 ผช.จพง.ธุรการ 1 จ้างเหมา 1',                   schools:'ศพด. 2 แห่ง',sc:2, score:90,dH:87, dW:226,note:'',link:'',color:'orange'},
-{id:30,district:'หนองบัวแดง',        name:'อบต.วังชมภู',         lat:16.1309,lng:101.5608,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 7 ผช.ครู 1 ผดด.8 จ้างเหมา 4 คนงาน 1',                  schools:'ศพด. 7 แห่ง',sc:7, score:89,dH:126,dW:302,note:'',link:'',color:'orange'},
-{id:31,district:'หนองบัวแดง',        name:'อบต.นางแดด',          lat:16.2061,lng:101.5972,struct:'ผอ.กองสวัสดิการ รักษาราชการแทน ผอ.กอง',       personnel:'ผอ.1 ครู 6 ผดด.15(ว่าง 3)',                                       schools:'ศพด. 6 แห่ง',sc:6, score:86,dH:119,dW:294,note:'',link:'',color:'orange'},
-{id:32,district:'บำเหน็จณรงค์',      name:'อบต.เกาะมะนาว',      lat:15.4827,lng:101.6212,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 2(ว่าง 1) ผช.ครู 1 ผดด.1 คนงาน 1 แม่ครัว 1',          schools:'ศพด. 1 แห่ง',sc:1, score:89,dH:138,dW:291,note:'',link:'',color:'orange'},
-{id:33,district:'ซับใหญ่',           name:'อบต.ซับใหญ่',         lat:15.6372,lng:101.6092,struct:'ผอ.กองสาธารณสุข รักษาราชการแทน ผอ.กอง',      personnel:'ผอ.1 ผช.นวช.กศ.1 ครู 5 ผช.ครู 3 ผดด.3',                         schools:'ศพด. 4 แห่ง',sc:4, score:89,dH:127,dW:276,note:'',link:'',color:'orange'},
-{id:34,district:'หนองบัวระเหว',      name:'อบต.โสกปลาดุก',      lat:15.7150,lng:101.7411,struct:'ผอ.กองช่าง รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 ครู 2 ผดด.3',                                                schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:108,dW:258,note:'',link:'',color:'orange'},
-{id:35,district:'หนองบัวระเหว',      name:'ทต.ห้วยแย้',           lat:15.8829,lng:101.6623,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 จพง.การเงิน 1 ครู 3 ผดด.7 จ้างเหมา ผดด.4',schools:'ศพด. 2 แห่ง',sc:2, score:94,dH:129,dW:278,note:'',link:'https://huiyae.go.th',color:'green'}
+{id:10,district:'พิมาย',             name:'อบต.กระชอน',        lat:15.4096,lng:102.6161,struct:'ผอ.ส่งเสริมการเกษตร รักษาราชการแทน ผอ.กอง',  personnel:'ผอ.1 ครู 3 ผดด.5 จพง.ธุรการ 1 คนงาน 1 จ้างเหมา 1',              schools:'ศพด. 6 แห่ง',sc:6, score:89,dH:137,dW:159,note:'',link:'https://www.krachonpimai.go.th/edu.php',color:'orange'},
+{id:11,district:'ด่านขุนทด',         name:'อบต.บ้านแปรง',      lat:15.3351,lng:101.8120,struct:'จพง.ธุรการ รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 จพง.ธุรการ 1 ครู 1 ผช.นวช.กศ. 1 ผดด.2 คนงาน 2 จ้างเหมา 1',schools:'ศพด. 1 แห่ง',sc:1, score:84,dH:134,dW:267,note:'',link:'https://www.banpranglocal.go.th/data3.php?content_id=20',color:'orange'},
+{id:12,district:'ปักธงชัย',          name:'อบต.งิ้ว',           lat:14.6875,lng:102.0112,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 3 ผช.นวช.กศ.1',                                          schools:'ศพด. 3 แห่ง',sc:3, score:92,dH:227,dW:268,note:'',link:'https://www.nguipuk.go.th/info.php?cg=2&ct=2',color:'green'},
+{id:13,district:'ปักธงชัย',          name:'อบต.ธงชัยเหนือ',    lat:14.7611,lng:102.0321,struct:'หน.ฝ่ายบริหารการศึกษา รักษาราชการ ผอ.กอง',    personnel:'ผอ.1 หน.ฝ่าย 1 ครู 1 ผดด.1 จพง.ธุรการ 1',                        schools:'ศพด. 1 แห่ง',sc:1, score:96,dH:218,dW:258,note:'',link:'http://www.thongchainuea.go.th/index.php?option=com_content&view=article&id=28&Itemid=23',color:'yellow'},
+{id:14,district:'วังน้ำเขียว',       name:'อบต.ไทยสามัคคี',    lat:14.3588,lng:101.9221,struct:'ผอ.กองคลัง รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 ครู 3 ผดด.3 ผช.จพง.ธุรการ 1',                               schools:'ศพด. 2 แห่ง',sc:2, score:85,dH:274,dW:315,note:'',link:'https://thaisamakkhi.go.th/officer/educationoffice',color:'orange'},
+{id:15,district:'โนนสูง',            name:'อบต.ดอนชมพู',       lat:15.2001,lng:102.3545,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 3 ผดด.3 คนงาน 1',                                        schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:156,dW:188,note:'',link:'https://www.donchompoo.go.th/data.php?content_id=22',color:'orange'},
+{id:16,district:'บ้านเหลื่อม',       name:'อบต.โคกกระเบื้อง',  lat:15.5753,lng:102.2064,struct:'ไม่มีรักษาการ ว่าง',                            personnel:'ผอ.1 ครู 8(ว่าง 2) ผดด.3 ผช.นวช.กศ.1',                           schools:'ศพด. 4 แห่ง',sc:4, score:90,dH:95, dW:199,note:'ไม่มีรักษาการ',link:'https://www.kokkrabuang.go.th/officer/educationoffice',color:'red'},
+{id:17,district:'โชคชัย',            name:'อบต.พลับพลา',       lat:14.7141,lng:102.1478,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 1(ว่าง) ผช.จพง.ธุรการ 1 ผช.ครู 1 ผดด.1 จ้างเหมา 2',   schools:'ศพด. 2 แห่ง',sc:2, score:92,dH:225,dW:243,note:'',link:'https://www.tambonplubpla.go.th/edu.php',color:'green'},
+{id:18,district:'ปากช่อง',           name:'อบต.หนองสาหร่าย',   lat:14.7161,lng:101.4370,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 หน.ฝ่าย 1(ว่าง) ครู 2 ผดด.10',                              schools:'ศพด. 5 แห่ง',sc:5, score:89,dH:233,dW:318,note:'',link:'https://nsr.go.th/public/person/data/chart/structure_id/23/menu/1186',color:'orange'},
+{id:19,district:'โนนสูง',            name:'อบต.จันอัด',         lat:15.1460,lng:102.1622,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ผดด.3',                                                       schools:'ศพด. 1 แห่ง',sc:1, score:96,dH:174,dW:213,note:'',link:'https://www.janaud.go.th/data.php?content_id=22',color:'green'},
+{id:20,district:'จักราช',            name:'อบต.หินโคน',         lat:15.0020,lng:102.5066,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 1 จพง.ธุรการ 1 ผช.จพง.ธุรการ 1 ผดด.2 จ้างเหมา 1',     schools:'ศพด. 2 แห่ง',sc:2, score:97,dH:189,dW:187,note:'',link:'https://www.hinkhonlocal.go.th/index.php/2020-08-18-14-44-48/2020-08-19-11-52-01/2020-08-19-11-31-31',color:'green'},
+{id:21,district:'ชุมพวง',            name:'อบต.ท่าลาด',         lat:15.2557,lng:102.7276,struct:'หน.สป รักษาราชการแทน ผอ.กองการศึกษา',         personnel:'ผอ.1 ครู 5(ว่าง 3) ผช.นวช.กศ.1 ผดด.13(ว่าง 2) พนง.ขับรถ 1',   schools:'ศพด. 5 แห่ง',sc:5, score:86,dH:167,dW:148,note:'ห้ามไป ⚠️',link:'https://taladlocal.go.th/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2/',color:'red'},
+{id:22,district:'โชคชัย',            name:'อบต.โชคชัย',         lat:14.7663,lng:102.1681,struct:'รอง ป. รักษาราชการแทน ผอ.กองการศึกษา',        personnel:'ผอ.1 ครู 1 จพง.ธุรการ 1 ผช.จพง.ธุรการ 1 ผช.ครู 3 ผดด.4',       schools:'ศพด. 1 แห่ง',sc:1, score:88,dH:219,dW:251,note:'',link:'https://www.abtchokchai.go.th/personnel?dpm=7',color:'orange'},
+{id:23,district:'พิมาย',             name:'อบต.ดงใหญ่',         lat:15.3356,lng:102.5943,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 4 ผช.นวช.กศ.1 ผช.ครู 2 ผดด.4 คนงาน 3 จ้างเหมา 4',    schools:'ศพด. 5 แห่ง',sc:5, score:93,dH:143,dW:164,note:'',link:'https://www.dongyaiphimai.go.th/org-4/',color:'green'},
+{id:24,district:'พระทองคำ',          name:'อบต.หนองหอย',        lat:15.3204,lng:102.0562,struct:'ไม่มีรักษาการ ว่าง',                            personnel:'ผอ.1 ครู 3 ผช.จพง.ธุรการ 1 ผดด.3 คนงาน 1',                      schools:'ศพด. 3 แห่ง',sc:3, score:86,dH:127,dW:231,note:'ไม่มีรักษาการ',link:'https://www.nonghoi.go.th/data.php?content_id=20',color:'red'},
+{id:25,district:'ปักธงชัย',          name:'อบต.ตะขบ',            lat:14.6624,lng:101.8798,struct:'หน.ฝ่ายบริหารการศึกษา รักษาราชการ ผอ.กอง',    personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 ครู 3 ผดด.3 คนงาน 1',               schools:'ศพด. 3 แห่ง',sc:3, score:91,dH:239,dW:282,note:'',link:'https://www.takhob.go.th/data.php?content_id=16',color:'yellow'},
+{id:26,district:'ปักธงชัย',          name:'ทต.บ่อปลาทอง',       lat:14.6339,lng:101.8845,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 2(ว่าง 2) ผช.ครู 1 ผดด.3 จ้างเหมา 2 นักการ 1',         schools:'ศพด. 2 แห่ง',sc:2, score:92,dH:238,dW:285,note:'',link:'https://borplathong.go.th/data.php?content_id=22',color:'green'},
+{id:27,district:'ปักธงชัย',          name:'ทต.ลำนางแก้ว',       lat:14.6000,lng:101.8856,struct:'นวก.การเงินและบัญชี รักษาราชการแทน ผอ.กอง',   personnel:'ผอ.1 ครู 2 นวก.การเงิน 1 ผดด.2 ผช.จพง.ธุรการ 1',                schools:'ศพด. 2 แห่ง',sc:2, score:89,dH:238,dW:295,note:'',link:'https://lamnangkaeo.go.th/public/person/data/chart/structure_id/23/menu/1186',color:'orange'},
+{id:28,district:'โนนสูง',            name:'อบต.พลสงคราม',       lat:15.3445,lng:102.3022,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 ครู 2(ว่าง 1) ผช.จพง.พัสดุ 1',                              schools:'ศพด. 2 แห่ง',sc:2, score:98,dH:134,dW:191,note:'นายกจบบริหารท้องถิ่น',link:'https://www.ponsongkram.go.th/data.php?content_id=22',color:'green'},
+{id:29,district:'เนินสง่า',          name:'อบต.กะฮาด',           lat:15.6435,lng:102.0139,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 2 ผดด.5 ผช.จพง.ธุรการ 1 จ้างเหมา 1',                   schools:'ศพด. 2 แห่ง',sc:2, score:90,dH:87, dW:226,note:'',link:'https://www.kahad.go.th/personnel?dpm=7',color:'orange'},
+{id:30,district:'หนองบัวแดง',        name:'อบต.วังชมภู',         lat:16.1309,lng:101.5608,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 7 ผช.ครู 1 ผดด.8 จ้างเหมา 4 คนงาน 1',                  schools:'ศพด. 7 แห่ง',sc:7, score:89,dH:126,dW:302,note:'',link:'https://www.wangchompu.go.th/personnel?dpm=7',color:'orange'},
+{id:31,district:'หนองบัวแดง',        name:'อบต.นางแดด',          lat:16.2061,lng:101.5972,struct:'ผอ.กองสวัสดิการ รักษาราชการแทน ผอ.กอง',       personnel:'ผอ.1 ครู 6 ผดด.15(ว่าง 3)',                                       schools:'ศพด. 6 แห่ง',sc:6, score:86,dH:119,dW:294,note:'',link:'https://nangdad.go.th/public/person/data/chart/structure_id/23/menu/1186',color:'orange'},
+{id:32,district:'บำเหน็จณรงค์',      name:'อบต.เกาะมะนาว',      lat:15.4827,lng:101.6212,struct:'ปลัด รักษาราชการแทน ผอ.กองการศึกษา',          personnel:'ผอ.1 ครู 2(ว่าง 1) ผช.ครู 1 ผดด.1 คนงาน 1 แม่ครัว 1',          schools:'ศพด. 1 แห่ง',sc:1, score:89,dH:138,dW:291,note:'',link:'https://www.kohmanow.go.th/data.php?content_id=22',color:'orange'},
+{id:33,district:'ซับใหญ่',           name:'อบต.ซับใหญ่',         lat:15.6372,lng:101.6092,struct:'ผอ.กองสาธารณสุข รักษาราชการแทน ผอ.กอง',      personnel:'ผอ.1 ผช.นวช.กศ.1 ครู 5 ผช.ครู 3 ผดด.3',                         schools:'ศพด. 4 แห่ง',sc:4, score:89,dH:127,dW:276,note:'',link:'https://www.subyai.go.th/data.php?content_id=22',color:'orange'},
+{id:34,district:'หนองบัวระเหว',      name:'อบต.โสกปลาดุก',      lat:15.7150,lng:101.7411,struct:'ผอ.กองช่าง รักษาราชการแทน ผอ.กองการศึกษา',    personnel:'ผอ.1 ครู 2 ผดด.3',                                                schools:'ศพด. 1 แห่ง',sc:1, score:90,dH:108,dW:258,note:'',link:'https://www.sokpladuk.go.th/personnel?dpm=7',color:'orange'},
+{id:35,district:'หนองบัวระเหว',      name:'ทต.ห้วยแย้',           lat:15.8829,lng:101.6623,struct:'ผอ.กองการศึกษา',                               personnel:'ผอ.1 หน.ฝ่าย 1 จพง.ธุรการ 1 จพง.การเงิน 1 ครู 3 ผดด.7 จ้างเหมา ผดด.4',schools:'ศพด. 2 แห่ง',sc:2, score:94,dH:129,dW:278,note:'',link:'https://huiyae.go.th/252/division/get/1518',color:'green'}
 ];
 
 // ══════════════════════════════════════════════════
@@ -456,7 +505,8 @@ function mkPop(o){
     +'</div>'
     +'<div style="font-size:11px;color:#94a3b8;line-height:1.4"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+c.bg+';margin-right:4px"></span>'+o.struct+'</div>'
     +(o.note?'<div style="margin-top:4px;font-size:10px;color:#fca5a5">⚠️ '+o.note+'</div>':'')
-    +'<div style="margin-top:7px;font-size:11px;color:#3b82f6;text-align:center;cursor:pointer;background:rgba(59,130,246,.1);padding:4px;border-radius:4px" onclick="selOrg('+o.id+')">ดูรายละเอียด + วิเคราะห์ →</div>'
+    +(o.link?'<a href="'+o.link+'" target="_blank" style="display:block;margin-top:5px;font-size:10px;color:#06b6d4;text-decoration:none;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);border-radius:4px;padding:3px 8px;text-align:center">🌐 เว็บไซต์ อปท. →</a>':'')
+    +'<div style="margin-top:6px;font-size:11px;color:#3b82f6;text-align:center;cursor:pointer;background:rgba(59,130,246,.1);padding:4px;border-radius:4px" onclick="selOrg('+o.id+')">ดูรายละเอียด + วิเคราะห์ →</div>'
     +'</div>';
 }
 
@@ -516,7 +566,7 @@ function dHTML(o){
     +'<div class="ir"><span class="l">🏡 บ้านภรรยา</span><span class="v">'+dW+' กม.</span></div>'
     +'</div>'
     +(o.note?'<div class="nb '+(ban?'rd':'ye')+'">⚠️ '+o.note+'</div>':'')
-    +(o.link?'<a class="lb ac" href="'+o.link+'" target="_blank">🔗 เว็บกองการศึกษา →</a>':'')
+    +(o.link?'<a class="lb ac" href="'+o.link+'" target="_blank">🌐 เว็บไซต์ อปท. →</a>':'<div style="margin-top:7px;background:var(--s2);border:1px dashed var(--bd);border-radius:7px;padding:8px;font-size:11px;color:var(--mu);text-align:center">🔗 ยังไม่มีลิงก์เว็บไซต์ (แก้ไขได้ในโค้ด)</div>')
     +'</div>'
     +'<div id="t1'+o.id+'" class="as">'
     +'<div class="stl">✅ จุดเด่น</div>'+gh
@@ -634,6 +684,165 @@ function mbTab(idx){
 }
 function showSh(id){['bsList','bsDetail'].forEach(function(sid){document.getElementById(sid).classList.toggle('sh',sid===id);});document.getElementById('ov').classList.add('sh');}
 function closeSheet(){document.querySelectorAll('.bs').forEach(function(s){s.classList.remove('sh');});document.getElementById('ov').classList.remove('sh');document.querySelectorAll('.bnb').forEach(function(b,i){b.classList.toggle('a',i===0);});mbV=0;}
+
+// ══════════════════════════════════════════════════
+// SIMULATOR
+// ══════════════════════════════════════════════════
+// ข้อมูลคนลำดับ 24-58 จากไฟล์ที่ให้มา
+var COMPETITORS = [
+  {rank:24, prov:'ขอนแก่น',       note:''},
+  {rank:25, prov:'มหาสารคาม',     note:''},
+  {rank:26, prov:'กาฬสินธุ์',     note:'อ.บัวขาว'},
+  {rank:27, prov:'ขอนแก่น',       note:''},
+  {rank:28, prov:'บุรีรัมย์',     note:''},
+  {rank:29, prov:'ร้อยเอ็ด',      note:'อ.โพนทอง'},
+  {rank:30, prov:'อุบลราชธานี',   note:'อ.เมือง'},
+  {rank:31, prov:'บุรีรัมย์',     note:'อ.เมือง'},
+  {rank:32, prov:'มหาสารคาม',     note:''},
+  {rank:33, prov:'ขอนแก่น',       note:''},
+  {rank:34, prov:'นครราชสีมา',    note:'ต.หนองหลัก อ.ชุมพวง'},
+  {rank:35, prov:'ร้อยเอ็ด',      note:''},
+  {rank:36, prov:'–',             note:'ไม่ระบุ'},
+  {rank:37, prov:'นครราชสีมา',    note:''},
+  {rank:38, prov:'นครราชสีมา',    note:'เขาเล็ง ทต.หนองน้ำใส อ.สีคิ้ว'},
+  {rank:39, prov:'ขอนแก่น',       note:''},
+  {rank:40, prov:'คุณ 🎯',        note:'บ้านคุณ+ภรรยา'},
+  {rank:41, prov:'ชัยภูมิ',       note:''},
+  {rank:42, prov:'นครราชสีมา',    note:''},
+  {rank:43, prov:'นครราชสีมา',    note:''},
+  {rank:44, prov:'ชัยภูมิ',       note:''},
+  {rank:45, prov:'นครราชสีมา',    note:''},
+  {rank:46, prov:'นครราชสีมา',    note:''},
+  {rank:47, prov:'นครราชสีมา',    note:''},
+  {rank:48, prov:'อุบลราชธานี',   note:''},
+  {rank:49, prov:'กาฬสินธุ์',     note:''},
+  {rank:50, prov:'อุดรธานี',      note:''},
+  {rank:51, prov:'–',             note:'ไม่ระบุ'},
+  {rank:52, prov:'นครราชสีมา',    note:''},
+  {rank:53, prov:'บุรีรัมย์',     note:''},
+  {rank:54, prov:'ขอนแก่น',       note:''},
+  {rank:55, prov:'กาฬสินธุ์',     note:''},
+  {rank:56, prov:'นครราชสีมา',    note:''},
+  {rank:57, prov:'ร้อยเอ็ด',      note:''},
+  {rank:58, prov:'ชัยภูมิ',       note:''},
+  {rank:59, prov:'บุรีรัมย์',     note:''},
+];
+
+// แนะนำ อปท. ตามจังหวัด (อปท. ใกล้บ้านของแต่ละคน)
+// สำหรับคนที่ไม่ได้อยู่โคราช/ชัยภูมิ = น่าจะเลือกตามระยะทาง/ชอบ
+var PROV_HINT = {
+  'นครราชสีมา': 'น่าจะเลือก อปท. ในโคราชที่ใกล้บ้านตัวเอง',
+  'ชัยภูมิ':    'น่าจะเลือก อปท. ชัยภูมิ (id 29-35) ที่ใกล้บ้าน',
+  'บุรีรัมย์':  'น่าจะเลือก อปท. ติดบุรีรัมย์ เช่น ทับสวาย(7) หรือแย่งโคราชใกล้บุรีรัมย์',
+  'ขอนแก่น':   'น่าจะเลือก อปท. ทางเหนือของโคราช หรือไม่มาแข่ง',
+  'มหาสารคาม':  'น่าจะเลือก อปท. ทางเหนือ หรือไม่มาแข่ง',
+  'กาฬสินธุ์':  'น่าจะเลือก อปท. ทางเหนือ หรือไม่มาแข่ง',
+  'ร้อยเอ็ด':   'น่าจะเลือก อปท. ทางเหนือ หรือไม่มาแข่ง',
+  'อุบลราชธานี':'น่าจะเลือก อปท. ทางตะวันออก หรือไม่มาแข่ง',
+  'อุดรธานี':   'น่าจะเลือก อปท. ทางเหนือ หรือไม่มาแข่ง',
+};
+
+var simChoices = {}; // rank -> orgId
+var simOpen = false;
+
+function togSim(){
+  simOpen=!simOpen;
+  document.getElementById('simOverlay').style.display=simOpen?'block':'none';
+  if(simOpen) renderSimTable();
+}
+
+function renderSimTable(){
+  var tbody=document.getElementById('simBody');
+  var rows='';
+  for(var i=0;i<COMPETITORS.length;i++){
+    var p=COMPETITORS[i];
+    var isMe=p.rank===40;
+    var isBefore=p.rank>=24&&p.rank<=39;
+    var rowBg=isMe?'rgba(16,185,129,.08)':isBefore?'rgba(239,68,68,.05)':'rgba(100,116,139,.04)';
+    var rankStyle=isMe?'color:#10b981;font-weight:800;font-size:14px':isBefore?'color:#ef4444;font-weight:700':'color:#64748b';
+    var hint=PROV_HINT[p.prov]||'ไม่แน่นอน';
+    // org selector
+    var sel='';
+    if(!isMe){
+      sel='<select id="sim-'+p.rank+'" onchange="simUpdate()" style="background:#0a0e1a;border:1px solid #1e3050;border-radius:5px;color:#e2e8f0;font-family:Sarabun,sans-serif;font-size:11px;padding:3px 6px;width:100%;max-width:200px">';
+      sel+='<option value="">— ยังไม่เลือก —</option>';
+      for(var j=0;j<orgs.length;j++){
+        var o=orgs[j];
+        sel+='<option value="'+o.id+'"'+(simChoices[p.rank]===o.id?' selected':'')+'>'+o.name+' ('+o.district+')</option>';
+      }
+      sel+='</select>';
+    } else {
+      sel='<span style="color:#10b981;font-weight:700;font-size:12px">🎯 ดูผลด้านล่าง</span>';
+    }
+    var statusIcon=isBefore?'🔴 เลือกก่อน':isMe?'🟢 คุณ':'⚪ หลังคุณ';
+    rows+='<tr style="background:'+rowBg+';border-bottom:1px solid rgba(30,48,80,.4)">'
+      +'<td style="padding:7px 10px;'+rankStyle+'">'+p.rank+'</td>'
+      +'<td style="padding:7px 10px;font-size:12px"><div style="font-weight:600">'+p.prov+'</div>'+(p.note?'<div style="font-size:10px;color:#64748b">'+p.note+'</div>':'')+'</td>'
+      +'<td style="padding:7px 10px;font-size:10px;color:#64748b;max-width:160px">'+hint+'</td>'
+      +'<td style="padding:7px 10px">'+sel+'</td>'
+      +'<td style="padding:7px 10px;text-align:center;font-size:11px;white-space:nowrap">'+statusIcon+'</td>'
+      +'</tr>';
+  }
+  tbody.innerHTML=rows;
+  simUpdate();
+}
+
+function simUpdate(){
+  // read all choices
+  simChoices={};
+  for(var i=0;i<COMPETITORS.length;i++){
+    var p=COMPETITORS[i];
+    if(p.rank===40) continue;
+    var el=document.getElementById('sim-'+p.rank);
+    if(el&&el.value) simChoices[p.rank]=parseInt(el.value);
+  }
+  // taken by rank 24-39
+  var takenIds=new Set();
+  for(var r=24;r<=39;r++) if(simChoices[r]) takenIds.add(simChoices[r]);
+  // available = not taken
+  var avail=orgs.filter(function(o){return !takenIds.has(o.id);});
+  var taken=orgs.filter(function(o){return takenIds.has(o.id);});
+  // update map highlight
+  for(var j=0;j<orgs.length;j++){
+    var o=orgs[j];
+    if(!MKS[o.id]) continue;
+    var el2=MKS[o.id].getElement();
+    if(el2){
+      el2.style.opacity=takenIds.has(o.id)?'0.35':'1.0';
+      el2.style.filter=takenIds.has(o.id)?'grayscale(80%)':'none';
+    }
+  }
+  // show result
+  var ar=document.getElementById('simAvail');
+  var tr=document.getElementById('simTaken');
+  var res=document.getElementById('simResult');
+  if(takenIds.size>0) res.style.display='block';
+  // available chips
+  var ac='';
+  var sorted=avail.slice().sort(function(a,b){return a.dH-b.dH;});
+  for(var k=0;k<sorted.length;k++){
+    var o=sorted[k];
+    var isChai2=CHAI.has(o.id);
+    var c=CM[o.color];
+    ac+='<div onclick="selOrg('+o.id+');togSim();" style="cursor:pointer;background:'+c.bg+'18;border:1px solid '+c.bg+'55;border-radius:7px;padding:5px 10px;font-size:11px">'
+      +'<div style="font-weight:700;color:'+c.bg+'">'+o.name+(isChai2?' 💜':'')+'</div>'
+      +'<div style="font-size:10px;color:#94a3b8">🏠'+o.dH+'กม. 🏡'+o.dW+'กม. • '+o.score+'%</div>'
+      +'</div>';
+  }
+  ar.innerHTML=ac||'<div style="color:#64748b;font-size:12px">ยังไม่มีการเลือก</div>';
+  // taken chips
+  var tc='';
+  for(var k=0;k<taken.length;k++){
+    var o=taken[k];
+    var whoRank='?';
+    for(var r in simChoices){if(simChoices[r]===o.id){whoRank=r;break;}}
+    tc+='<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:7px;padding:5px 10px;font-size:11px">'
+      +'<div style="font-weight:700;color:#ef4444">'+o.name+'</div>'
+      +'<div style="font-size:10px;color:#94a3b8">ถูกเลือกโดยลำดับ '+whoRank+'</div>'
+      +'</div>';
+  }
+  tr.innerHTML=tc||'<div style="color:#64748b;font-size:12px">ยังไม่มีการเลือก</div>';
+}
 
 // ══════════════════════════════════════════════════
 // INIT
