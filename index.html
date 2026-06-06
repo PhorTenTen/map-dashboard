@@ -219,13 +219,20 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
       <div style="font-size:16px;font-weight:700">🏆 Simulator การแย่งที่ — ลำดับ 24–58</div>
       <div style="font-size:11px;color:#64748b;margin-top:2px">ประมาณการว่าใครจะเลือก อปท. ไหน เพื่อดูว่าลำดับที่ 40 (คุณ) เหลืออะไร</div>
     </div>
-    <button onclick="togSim()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#ef4444;cursor:pointer;font-size:13px;padding:6px 12px;font-family:Sarabun,sans-serif">✕ ปิด</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="simClear()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#ef4444;cursor:pointer;font-size:12px;padding:6px 10px;font-family:Sarabun,sans-serif">🗑️ ล้าง</button>
+      <button onclick="togSim()" style="background:rgba(100,116,139,.15);border:1px solid rgba(100,116,139,.3);border-radius:8px;color:#94a3b8;cursor:pointer;font-size:13px;padding:6px 12px;font-family:Sarabun,sans-serif">✕ ปิด</button>
+    </div>
   </div>
   <!-- LEGEND -->
-  <div style="padding:12px 20px;border-bottom:1px solid #1e3050;display:flex;gap:16px;flex-wrap:wrap;font-size:11px">
-    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(239,68,68,.2);border:1px solid #ef4444"></div>ลำดับก่อนคุณ (24-39) — เลือกก่อน</div>
-    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(16,185,129,.2);border:1px solid #10b981"></div>คุณ (ลำดับ 40) 🎯</div>
-    <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(100,116,139,.15);border:1px solid #475569"></div>ลำดับหลังคุณ (41-58)</div>
+  <div style="padding:10px 20px;border-bottom:1px solid #1e3050;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;align-items:center">
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:rgba(239,68,68,.2);border:1px solid #ef4444"></div>ลำดับก่อนคุณ (24-39)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:rgba(16,185,129,.2);border:1px solid #10b981"></div>คุณ (ลำดับ 40) 🎯</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:rgba(100,116,139,.15);border:1px solid #475569"></div>หลังคุณ (41-58)</div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:6px;padding:3px 10px">
+      <span style="color:#10b981;font-size:10px">💾 บันทึกอัตโนมัติ</span>
+      <span id="simSummary" style="color:#94a3b8;font-size:10px">–</span>
+    </div>
   </div>
   <!-- TABLE -->
   <div style="padding:16px 20px">
@@ -706,26 +713,25 @@ var COMPETITORS = [
   {rank:37, prov:'นครราชสีมา',    note:''},
   {rank:38, prov:'นครราชสีมา',    note:'เขาเล็ง ทต.หนองน้ำใส อ.สีคิ้ว'},
   {rank:39, prov:'ขอนแก่น',       note:''},
-  {rank:40, prov:'คุณ 🎯',        note:'บ้านคุณ+ภรรยา'},
-  {rank:41, prov:'ชัยภูมิ',       note:''},
+  {rank:40, prov:'ชัยภูมิ 🎯',    note:'คุณ — บ้านคุณ+ภรรยา'},
+  {rank:41, prov:'นครราชสีมา',    note:''},
   {rank:42, prov:'นครราชสีมา',    note:''},
-  {rank:43, prov:'นครราชสีมา',    note:''},
-  {rank:44, prov:'ชัยภูมิ',       note:''},
+  {rank:43, prov:'ชัยภูมิ',       note:''},
+  {rank:44, prov:'นครราชสีมา',    note:''},
   {rank:45, prov:'นครราชสีมา',    note:''},
   {rank:46, prov:'นครราชสีมา',    note:''},
-  {rank:47, prov:'นครราชสีมา',    note:''},
-  {rank:48, prov:'อุบลราชธานี',   note:''},
-  {rank:49, prov:'กาฬสินธุ์',     note:''},
-  {rank:50, prov:'อุดรธานี',      note:''},
-  {rank:51, prov:'–',             note:'ไม่ระบุ'},
-  {rank:52, prov:'นครราชสีมา',    note:''},
-  {rank:53, prov:'บุรีรัมย์',     note:''},
-  {rank:54, prov:'ขอนแก่น',       note:''},
-  {rank:55, prov:'กาฬสินธุ์',     note:''},
-  {rank:56, prov:'นครราชสีมา',    note:''},
-  {rank:57, prov:'ร้อยเอ็ด',      note:''},
-  {rank:58, prov:'ชัยภูมิ',       note:''},
-  {rank:59, prov:'บุรีรัมย์',     note:''},
+  {rank:47, prov:'อุบลราชธานี',   note:''},
+  {rank:48, prov:'กาฬสินธุ์',     note:''},
+  {rank:49, prov:'อุดรธานี',      note:''},
+  {rank:50, prov:'–',             note:'ไม่ระบุ'},
+  {rank:51, prov:'นครราชสีมา',    note:''},
+  {rank:52, prov:'บุรีรัมย์',     note:''},
+  {rank:53, prov:'ขอนแก่น',       note:''},
+  {rank:54, prov:'กาฬสินธุ์',     note:''},
+  {rank:55, prov:'นครราชสีมา',    note:''},
+  {rank:56, prov:'ร้อยเอ็ด',      note:''},
+  {rank:57, prov:'ชัยภูมิ',       note:''},
+  {rank:58, prov:'บุรีรัมย์',     note:''},
 ];
 
 // แนะนำ อปท. ตามจังหวัด (อปท. ใกล้บ้านของแต่ละคน)
@@ -744,11 +750,37 @@ var PROV_HINT = {
 
 var simChoices = {}; // rank -> orgId
 var simOpen = false;
+var SIM_KEY = 'apta_sim_choices_v2';
+
+// ── โหลดค่าจาก localStorage ──
+function simLoad(){
+  try{
+    var raw=localStorage.getItem(SIM_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      simChoices={};
+      for(var k in parsed){simChoices[parseInt(k)]=parseInt(parsed[k]);}
+    }
+  }catch(e){simChoices={};}
+}
+
+// ── บันทึกลง localStorage ──
+function simSave(){
+  try{localStorage.setItem(SIM_KEY,JSON.stringify(simChoices));}catch(e){}
+}
+
+// ── ล้างข้อมูลทั้งหมด ──
+function simClear(){
+  if(!confirm('ยืนยันล้างข้อมูลทั้งหมด?')) return;
+  simChoices={};
+  try{localStorage.removeItem(SIM_KEY);}catch(e){}
+  renderSimTable();
+}
 
 function togSim(){
   simOpen=!simOpen;
   document.getElementById('simOverlay').style.display=simOpen?'block':'none';
-  if(simOpen) renderSimTable();
+  if(simOpen){simLoad();renderSimTable();}
 }
 
 function renderSimTable(){
@@ -758,10 +790,9 @@ function renderSimTable(){
     var p=COMPETITORS[i];
     var isMe=p.rank===40;
     var isBefore=p.rank>=24&&p.rank<=39;
-    var rowBg=isMe?'rgba(16,185,129,.08)':isBefore?'rgba(239,68,68,.05)':'rgba(100,116,139,.04)';
+    var rowBg=isMe?'rgba(16,185,129,.1)':isBefore?'rgba(239,68,68,.05)':'rgba(100,116,139,.04)';
     var rankStyle=isMe?'color:#10b981;font-weight:800;font-size:14px':isBefore?'color:#ef4444;font-weight:700':'color:#64748b';
-    var hint=PROV_HINT[p.prov]||'ไม่แน่นอน';
-    // org selector
+    var hint=PROV_HINT[p.prov.replace(' 🎯','')]||'ไม่แน่นอน';
     var sel='';
     if(!isMe){
       sel='<select id="sim-'+p.rank+'" onchange="simUpdate()" style="background:#0a0e1a;border:1px solid #1e3050;border-radius:5px;color:#e2e8f0;font-family:Sarabun,sans-serif;font-size:11px;padding:3px 6px;width:100%;max-width:200px">';
@@ -775,10 +806,11 @@ function renderSimTable(){
       sel='<span style="color:#10b981;font-weight:700;font-size:12px">🎯 ดูผลด้านล่าง</span>';
     }
     var statusIcon=isBefore?'🔴 เลือกก่อน':isMe?'🟢 คุณ':'⚪ หลังคุณ';
-    rows+='<tr style="background:'+rowBg+';border-bottom:1px solid rgba(30,48,80,.4)">'
+    var meStyle=isMe?'outline:2px solid #10b981;outline-offset:1px;':'';
+    rows+='<tr style="background:'+rowBg+';border-bottom:1px solid rgba(30,48,80,.4);'+meStyle+'">'
       +'<td style="padding:7px 10px;'+rankStyle+'">'+p.rank+'</td>'
       +'<td style="padding:7px 10px;font-size:12px"><div style="font-weight:600">'+p.prov+'</div>'+(p.note?'<div style="font-size:10px;color:#64748b">'+p.note+'</div>':'')+'</td>'
-      +'<td style="padding:7px 10px;font-size:10px;color:#64748b;max-width:160px">'+hint+'</td>'
+      +'<td style="padding:7px 10px;font-size:10px;color:#64748b;max-width:150px">'+hint+'</td>'
       +'<td style="padding:7px 10px">'+sel+'</td>'
       +'<td style="padding:7px 10px;text-align:center;font-size:11px;white-space:nowrap">'+statusIcon+'</td>'
       +'</tr>';
@@ -788,60 +820,74 @@ function renderSimTable(){
 }
 
 function simUpdate(){
-  // read all choices
-  simChoices={};
+  // อ่านค่าจาก dropdown ทั้งหมด
   for(var i=0;i<COMPETITORS.length;i++){
     var p=COMPETITORS[i];
     if(p.rank===40) continue;
     var el=document.getElementById('sim-'+p.rank);
-    if(el&&el.value) simChoices[p.rank]=parseInt(el.value);
+    if(el){
+      if(el.value) simChoices[p.rank]=parseInt(el.value);
+      else delete simChoices[p.rank];
+    }
   }
-  // taken by rank 24-39
+  // บันทึกทันที
+  simSave();
+
+  // อปท. ที่ถูกเลือกโดย 24-39
   var takenIds=new Set();
   for(var r=24;r<=39;r++) if(simChoices[r]) takenIds.add(simChoices[r]);
-  // available = not taken
   var avail=orgs.filter(function(o){return !takenIds.has(o.id);});
   var taken=orgs.filter(function(o){return takenIds.has(o.id);});
-  // update map highlight
+
+  // อัปเดตสีบนแผนที่
   for(var j=0;j<orgs.length;j++){
     var o=orgs[j];
     if(!MKS[o.id]) continue;
     var el2=MKS[o.id].getElement();
     if(el2){
-      el2.style.opacity=takenIds.has(o.id)?'0.35':'1.0';
-      el2.style.filter=takenIds.has(o.id)?'grayscale(80%)':'none';
+      el2.style.opacity=takenIds.has(o.id)?'0.3':'1.0';
+      el2.style.filter=takenIds.has(o.id)?'grayscale(90%) brightness(0.6)':'none';
     }
   }
-  // show result
+
+  // แสดงผล
   var ar=document.getElementById('simAvail');
-  var tr=document.getElementById('simTaken');
+  var tr2=document.getElementById('simTaken');
   var res=document.getElementById('simResult');
-  if(takenIds.size>0) res.style.display='block';
-  // available chips
+  res.style.display='block';
+
+  // อปท. ที่ว่าง — เรียงตามระยะทางบ้านคุณ
   var ac='';
   var sorted=avail.slice().sort(function(a,b){return a.dH-b.dH;});
   for(var k=0;k<sorted.length;k++){
     var o=sorted[k];
     var isChai2=CHAI.has(o.id);
     var c=CM[o.color];
-    ac+='<div onclick="selOrg('+o.id+');togSim();" style="cursor:pointer;background:'+c.bg+'18;border:1px solid '+c.bg+'55;border-radius:7px;padding:5px 10px;font-size:11px">'
+    ac+='<div onclick="selOrg('+o.id+');togSim();" style="cursor:pointer;background:'+c.bg+'18;border:1px solid '+c.bg+'55;border-radius:7px;padding:5px 10px;font-size:11px;transition:.15s" onmouseover="this.style.background=\''+c.bg+'33\'" onmouseout="this.style.background=\''+c.bg+'18\'">'
       +'<div style="font-weight:700;color:'+c.bg+'">'+o.name+(isChai2?' 💜':'')+'</div>'
-      +'<div style="font-size:10px;color:#94a3b8">🏠'+o.dH+'กม. 🏡'+o.dW+'กม. • '+o.score+'%</div>'
+      +'<div style="font-size:10px;color:#94a3b8">🏠'+o.dH+'กม. &nbsp;🏡'+o.dW+'กม. &nbsp;📊'+o.score+'%</div>'
       +'</div>';
   }
-  ar.innerHTML=ac||'<div style="color:#64748b;font-size:12px">ยังไม่มีการเลือก</div>';
-  // taken chips
+  ar.innerHTML=ac||'<div style="color:#64748b;font-size:12px">ทุก อปท. ว่างอยู่ (ยังไม่ได้เลือก)</div>';
+
+  // อปท. ที่ถูกจอง
   var tc='';
   for(var k=0;k<taken.length;k++){
     var o=taken[k];
-    var whoRank='?';
-    for(var r in simChoices){if(simChoices[r]===o.id){whoRank=r;break;}}
+    var whoRank='?', whoProv='';
+    for(var r in simChoices){if(parseInt(simChoices[r])===o.id){whoRank=r;break;}}
+    var comp=COMPETITORS.find(function(x){return x.rank===parseInt(whoRank);});
+    if(comp) whoProv=comp.prov;
     tc+='<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:7px;padding:5px 10px;font-size:11px">'
       +'<div style="font-weight:700;color:#ef4444">'+o.name+'</div>'
-      +'<div style="font-size:10px;color:#94a3b8">ถูกเลือกโดยลำดับ '+whoRank+'</div>'
+      +'<div style="font-size:10px;color:#94a3b8">ถูกเลือกโดย ลำดับ '+whoRank+(whoProv?' ('+whoProv+')':'')+'</div>'
       +'</div>';
   }
-  tr.innerHTML=tc||'<div style="color:#64748b;font-size:12px">ยังไม่มีการเลือก</div>';
+  tr2.innerHTML=tc||'<div style="color:#64748b;font-size:12px">ยังไม่มีการถูกเลือก</div>';
+
+  // อัปเดตตัวเลขสรุป
+  var el3=document.getElementById('simSummary');
+  if(el3) el3.textContent='ถูกเลือกแล้ว '+takenIds.size+' / '+orgs.length+' อปท. | เหลือว่าง '+avail.length+' อปท.';
 }
 
 // ══════════════════════════════════════════════════
@@ -849,6 +895,7 @@ function simUpdate(){
 // ══════════════════════════════════════════════════
 mkCards('ol1');
 mkCards('ol2');
+simLoad(); // โหลดค่า simulator จาก localStorage ตั้งแต่เปิดหน้า
 </script>
 </body>
 </html>
